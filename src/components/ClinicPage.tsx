@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
@@ -158,64 +159,68 @@ export function ClinicPage() {
               </div>
             </div>
 
-            {/* Carte d'accueil apaisante (infos clés & prochain créneau) */}
+            {/* Carte d'accueil visuelle & apaisante (photo réelle de la salle + prochain créneau) */}
             <motion.div
               initial={{ opacity: 0, y: 22, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="rounded-3xl border border-teal/15 bg-canvas p-6 shadow-[0_24px_60px_-30px_rgba(14,124,134,0.28)] sm:p-7"
+              className="overflow-hidden rounded-3xl border border-teal/15 bg-canvas shadow-[0_24px_60px_-30px_rgba(14,124,134,0.28)]"
             >
-              <div className="flex items-center justify-between border-b border-ink/[0.07] pb-4">
-                <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-teal">
-                    Prochain créneau libre
-                  </p>
-                  <p className="mt-1 text-lg font-semibold text-ink">
-                    Aujourd&apos;hui · 14:00
-                  </p>
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-ice">
+                <Image
+                  src="/images/hero-cabinet.jpg"
+                  alt="Salle de soin lumineuse du cabinet Azur Dentaire en blanc pur et sarcelle doux"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 95vw, 480px"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
+                />
+                <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between text-white">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/85">
+                      Prochain créneau libre
+                    </p>
+                    <p className="text-lg font-semibold leading-tight">
+                      Aujourd&apos;hui · 14:00
+                    </p>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
                 </div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-tint text-teal">
-                  <Sparkles className="h-5 w-5" />
-                </span>
               </div>
 
-              <div className="mt-5 space-y-3.5 text-sm">
-                <div className="flex items-start gap-3 rounded-2xl bg-ice p-3.5">
+              <div className="space-y-3 p-5 text-sm">
+                <div className="flex items-start gap-3 rounded-2xl bg-ice p-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
                   <div>
                     <p className="font-semibold text-ink">Horaires</p>
-                    <p className="text-muted">{CLINIC.hoursWeek}</p>
-                    <p className="text-muted">{CLINIC.hoursSat}</p>
+                    <p className="text-xs text-muted">
+                      {CLINIC.hoursWeek} · {CLINIC.hoursSat}
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 rounded-2xl bg-ice p-3.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-                  <div>
-                    <p className="font-semibold text-ink">Adresse</p>
-                    <p className="text-muted">{CLINIC.address}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 rounded-2xl bg-urgent-bg p-3.5">
+                <div className="flex items-start gap-3 rounded-2xl bg-urgent-bg p-3">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-urgent" />
-                  <div>
-                    <p className="font-semibold text-urgent">
-                      Douleur aiguë ?
-                    </p>
-                    <p className="text-ink-soft">
-                      Créneaux prioritaires réservés chaque jour au{" "}
-                      <strong className="font-mono">{CLINIC.phone}</strong>.
-                    </p>
-                  </div>
+                  <p className="text-xs leading-relaxed text-ink-soft">
+                    <strong className="text-urgent">Douleur aiguë ?</strong>{" "}
+                    Créneaux prioritaires chaque jour au{" "}
+                    <strong className="font-mono">{CLINIC.phone}</strong>.
+                  </p>
                 </div>
-              </div>
 
-              <a
-                href="#rendez-vous"
-                className="mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-teal/25 bg-teal-tint text-sm font-semibold text-teal-dark transition-colors hover:bg-teal hover:text-white"
-              >
-                Réserver ce créneau
-                <ArrowRight className="h-4 w-4" />
-              </a>
+                <a
+                  href="#rendez-vous"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-teal/25 bg-teal-tint text-sm font-semibold text-teal-dark transition-colors hover:bg-teal hover:text-white"
+                >
+                  Réserver ce créneau
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -327,6 +332,102 @@ export function ClinicPage() {
                   </div>
                 </motion.article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════
+            GALERIE HUMAINE & CADRE APAISANT
+           ══════════════════════════════════════════════ */}
+        <section className="border-b border-ink/[0.06] bg-canvas py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">
+                  Ambiance & écoute
+                </p>
+                <h2 className="mt-2.5 text-[clamp(1.75rem,3.6vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+                  Un cabinet pensé pour vous{" "}
+                  <span className="text-teal-gradient">mettre à l&apos;aise.</span>
+                </h2>
+              </div>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                Photos d&apos;illustration
+              </p>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+              <motion.figure
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.45 }}
+                className="group relative overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <Image
+                    src="/images/soin-consultation.jpg"
+                    alt="Dentiste à l'écoute expliquant le soin à une patiente souriante"
+                    fill
+                    sizes="(max-width: 1024px) 95vw, 720px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between gap-4 px-5 py-4">
+                  <div>
+                    <p className="text-sm font-semibold text-ink">
+                      Explications claires avant chaque geste
+                    </p>
+                    <p className="text-xs text-muted">
+                      Nous prenons le temps de répondre à toutes vos questions.
+                    </p>
+                  </div>
+                </figcaption>
+              </motion.figure>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+                <motion.figure
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: 0.08 }}
+                  className="group relative overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <Image
+                      src="/images/espace-attente.jpg"
+                      alt="Salon d'attente apaisant aux tons blanc pur, bois clair et sarcelle doux"
+                      fill
+                      sizes="(max-width: 1024px) 95vw, 420px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs font-medium text-ink">
+                    Un espace d&apos;attente calme et lumineux
+                  </figcaption>
+                </motion.figure>
+
+                <motion.figure
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: 0.14 }}
+                  className="group relative overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <Image
+                      src="/images/sourire-patient.jpg"
+                      alt="Portrait lumineux d'une patiente affichant un sourire sain et naturel"
+                      fill
+                      sizes="(max-width: 1024px) 95vw, 420px"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs font-medium text-ink">
+                    Un sourire naturel et durable
+                  </figcaption>
+                </motion.figure>
+              </div>
             </div>
           </div>
         </section>
