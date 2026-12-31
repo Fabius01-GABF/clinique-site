@@ -3,7 +3,6 @@ import { MotionConfig } from "framer-motion";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { FloatingMorphDock } from "@/components/FloatingMorphDock";
 import { RipplePreloader } from "@/components/RipplePreloader";
-import { ToothMosaicBackdrop } from "@/components/ToothMosaicBackdrop";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -41,7 +40,6 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         <MotionConfig reducedMotion="user">
-          <ToothMosaicBackdrop />
           <RipplePreloader />
           {children}
           <FloatingMorphDock />

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ToothMosaicBackdrop } from "@/components/ToothMosaicBackdrop";
 
 const LINKS = [
   { href: "/soins", label: "Soins" },
@@ -44,6 +45,9 @@ export function ClinicHeader() {
             "linear-gradient(90deg, #0b439e 0%, #1560d4 55%, #6aa3ff 100%)",
         }}
       />
+
+      {/* Mosaïque fondue d'icônes dent directement derrière la pilule d'en-tête */}
+      <ToothMosaicBackdrop />
 
       {/* Pilule flottante effet verre blanc-bleu légèrement inclinée vers la droite */}
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
