@@ -50,9 +50,14 @@ export function ClinicHeader() {
         <div
           className={`pointer-events-auto mx-auto flex max-w-5xl items-center justify-center rounded-full border px-4 py-2 backdrop-blur-md transition-all duration-300 md:justify-between md:px-5 ${
             scrolled
-              ? "border-white/75 bg-white/65 shadow-[0_14px_40px_-14px_rgba(21,96,212,0.22),inset_0_1px_1px_rgba(255,255,255,0.92)]"
-              : "border-white/65 bg-white/48 shadow-[0_10px_32px_-14px_rgba(15,20,28,0.14),inset_0_1px_1px_rgba(255,255,255,0.88)]"
+              ? "border-teal/20 shadow-[0_14px_40px_-14px_rgba(21,96,212,0.24),inset_0_1px_1px_rgba(255,255,255,0.92)]"
+              : "border-teal/15 shadow-[0_10px_32px_-14px_rgba(21,96,212,0.16),inset_0_1px_1px_rgba(255,255,255,0.88)]"
           }`}
+          style={{
+            background: scrolled
+              ? "linear-gradient(125deg, rgba(255,255,255,0.84) 0%, rgba(235,243,255,0.76) 55%, rgba(219,233,254,0.78) 100%)"
+              : "linear-gradient(125deg, rgba(255,255,255,0.72) 0%, rgba(235,243,255,0.6) 55%, rgba(219,233,254,0.64) 100%)",
+          }}
         >
           {/* Logo + texte pur : centré sur mobile, aligné à gauche sur desktop */}
           <Link

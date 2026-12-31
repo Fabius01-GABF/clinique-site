@@ -5,7 +5,7 @@ export const CLINIC = {
   address: "Rue des Cocotiers, Quartier Haie Vive, Cotonou",
   phone: "+229 01 43 50 58 47",
   phoneRaw: "2290143505847",
-  email: "bonjour@azurdentaire.bj",
+  email: "gabfgraphika@gmail.com",
   hoursWeek: "Lun – Ven : 08h00 – 19h00",
   hoursSat: "Samedi : 08h30 – 14h00",
   hoursUrgent: "Urgences : 7j/7 sur appel",
