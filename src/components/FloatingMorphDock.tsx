@@ -43,7 +43,7 @@ export function FloatingMorphDock() {
 
   return (
     <div className="fixed bottom-4 left-1/2 z-50 max-w-[calc(100vw-20px)] -translate-x-1/2 sm:bottom-5">
-      <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-white/80 bg-[#f0f4fa]/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(15,20,28,0.28),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex max-w-full items-center gap-1 rounded-full border border-white/80 bg-[#f0f4fa]/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(15,20,28,0.28),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-md">
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
@@ -52,7 +52,8 @@ export function FloatingMorphDock() {
               animate={{ opacity: 1, width: "auto" }}
               exit={{ opacity: 0, width: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-1 overflow-hidden"
+              style={{ WebkitOverflowScrolling: "touch" }}
+              className="flex min-w-0 flex-1 touch-pan-x items-center gap-1 overflow-x-auto overflow-y-hidden pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {/* Bouton Retour en arrière */}
               <button
