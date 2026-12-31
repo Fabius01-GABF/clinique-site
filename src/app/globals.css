@@ -186,6 +186,92 @@ details.faq-item summary::-webkit-details-marker {
   animation-play-state: paused;
 }
 
+/* Arrière-plan animé inspiré de l'Atelier de dégradés & Atelier d'animations */
+@keyframes ambient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orb-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-44px, 32px, 0) scale(1.08);
+  }
+}
+
+.ambient-gradient {
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #f2f8fa 28%,
+    #e5f3f6 52%,
+    #f5fafb 76%,
+    #ffffff 100%
+  );
+  background-size: 220% 220%;
+  animation: ambient-shift 16s ease-in-out infinite alternate;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.ambient-orb-1 {
+  top: -8%;
+  right: -6%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(77, 182, 190, 0.22) 0%, rgba(77, 182, 190, 0) 70%);
+  animation: orb-float-a 14s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  bottom: 8%;
+  left: -10%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(14, 124, 134, 0.14) 0%, rgba(14, 124, 134, 0) 70%);
+  animation: orb-float-b 18s ease-in-out infinite;
+}
+
+.ambient-orb-3 {
+  top: 42%;
+  right: 18%;
+  width: 28vw;
+  height: 28vw;
+  max-width: 380px;
+  max-height: 380px;
+  background: radial-gradient(circle, rgba(190, 232, 238, 0.42) 0%, rgba(190, 232, 238, 0) 72%);
+  animation: orb-float-a 20s ease-in-out infinite reverse;
+}
+
+.ambient-grain {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -193,7 +279,9 @@ details.faq-item summary::-webkit-details-marker {
   .pulse-teal,
   .pulse-urgent,
   .urgent-rim,
-  .clinic-marquee {
+  .clinic-marquee,
+  .ambient-gradient,
+  .ambient-orb {
     animation: none !important;
   }
   .link-underline {

@@ -79,7 +79,7 @@ export function ClinicPage() {
         {/* ══════════════════════════════════════════════
             HERO — Blanc pur, bleu glacial & sarcelle doux
            ══════════════════════════════════════════════ */}
-        <section className="relative overflow-hidden border-b border-ink/[0.06] bg-gradient-to-b from-canvas via-ice/65 to-canvas py-16 sm:py-24">
+        <section className="relative overflow-hidden border-b border-ink/[0.06] bg-gradient-to-b from-canvas/60 via-ice/45 to-canvas/60 py-16 sm:py-24">
           <div
             aria-hidden="true"
             className="medical-grid pointer-events-none absolute inset-0"
@@ -324,7 +324,7 @@ export function ClinicPage() {
         {/* ══════════════════════════════════════════════
             GALERIE HUMAINE & CADRE APAISANT
            ══════════════════════════════════════════════ */}
-        <section className="border-b border-ink/[0.06] bg-canvas py-16 sm:py-20">
+        <section className="border-b border-ink/[0.06] bg-canvas/55 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-xl">
@@ -448,7 +448,7 @@ export function ClinicPage() {
            ══════════════════════════════════════════════ */}
         <section
           id="equipe"
-          className="scroll-mt-24 border-b border-ink/[0.06] bg-canvas py-20 sm:py-24"
+          className="scroll-mt-24 border-b border-ink/[0.06] bg-canvas/55 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl">
@@ -622,7 +622,7 @@ export function ClinicPage() {
         {/* ══════════════════════════════════════════════
             05 — FAQ RASSURANTE
            ══════════════════════════════════════════════ */}
-        <section id="faq" className="scroll-mt-24 bg-canvas py-20 sm:py-24">
+        <section id="faq" className="scroll-mt-24 bg-canvas/55 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
               <div>

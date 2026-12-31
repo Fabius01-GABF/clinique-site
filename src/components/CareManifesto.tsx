@@ -74,7 +74,7 @@ export function CareManifesto() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden border-b border-ink/[0.06] bg-canvas py-20 sm:py-28"
+      className="relative overflow-hidden border-b border-ink/[0.06] bg-canvas/45 py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
