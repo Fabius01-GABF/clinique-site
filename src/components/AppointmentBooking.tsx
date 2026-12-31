@@ -77,7 +77,7 @@ export function AppointmentBooking({
   return (
     <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
       {/* Carte principale 3 étapes */}
-      <div className="overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_20px_50px_-30px_rgba(14,124,134,0.22)]">
+      <div className="overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_20px_50px_-30px_rgba(21,96,212,0.22)]">
         {/* Barre d'étapes */}
         {!confirmedRef && (
           <div className="flex items-center justify-between border-b border-ink/[0.08] bg-ice px-5 py-4 sm:px-7">
@@ -439,7 +439,7 @@ export function AppointmentBooking({
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-6 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(14,124,134,0.65)] transition-colors hover:bg-teal-dark"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-6 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(21,96,212,0.65)] transition-colors hover:bg-teal-dark"
                   >
                     Valider mon rendez-vous
                     <CheckCircle2 className="h-4 w-4" />

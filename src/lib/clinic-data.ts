@@ -169,7 +169,7 @@ export const DOCTORS = [
     focus: "Esthétique dentaire & soins conservateurs",
     experience: "12 ans d'exercice",
     languages: "Français · Anglais · Fon",
-    accent: "from-[#0e7c86] to-[#4db6be]",
+    accent: "from-[#1560d4] to-[#6aa3ff]",
   },
   {
     id: "dr-kofi",
@@ -179,7 +179,7 @@ export const DOCTORS = [
     focus: "Implants, couronnes céramique & urgences",
     experience: "9 ans d'exercice",
     languages: "Français · Anglais",
-    accent: "from-[#0b636b] to-[#2ca7b2]",
+    accent: "from-[#0b439e] to-[#2e7cf6]",
   },
   {
     id: "dr-nadine",
@@ -189,7 +189,7 @@ export const DOCTORS = [
     focus: "Aligneurs transparents & soins enfants",
     experience: "7 ans d'exercice",
     languages: "Français · Fon · Yoruba",
-    accent: "from-[#149ba7] to-[#7ad0d6]",
+    accent: "from-[#2d74e8] to-[#8cb8ff]",
   },
 ];
 

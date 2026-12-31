@@ -73,7 +73,7 @@ export function SpecialtiesInteractive({
         rotateRaw.set(0);
       }}
     >
-      <div className="divide-y divide-ink/[0.08] overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_14px_40px_-28px_rgba(14,124,134,0.18)]">
+      <div className="divide-y divide-ink/[0.08] overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_14px_40px_-28px_rgba(21,96,212,0.18)]">
         {items.map((spec, idx) => {
           const active = hovered?.id === spec.id;
           return (
@@ -145,7 +145,7 @@ export function SpecialtiesInteractive({
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.16 }}
             style={{ left: springX, top: springY, rotate: springRotate }}
-            className="pointer-events-none fixed z-[45] hidden w-[310px] rounded-2xl border border-teal/20 bg-canvas/95 p-5 shadow-[0_24px_54px_-18px_rgba(14,124,134,0.34)] backdrop-blur-xl lg:block"
+            className="pointer-events-none fixed z-[45] hidden w-[310px] rounded-2xl border border-teal/20 bg-canvas/95 p-5 shadow-[0_24px_54px_-18px_rgba(21,96,212,0.34)] backdrop-blur-xl lg:block"
           >
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-teal-dark">

@@ -110,7 +110,7 @@ export function ImplantArchDiagram() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(50% 50% at 55% 48%, rgba(77,182,190,0.22) 0%, rgba(255,255,255,0) 72%)",
+                    "radial-gradient(50% 50% at 55% 48%, rgba(106,163,255,0.24) 0%, rgba(255,255,255,0) 72%)",
                 }}
               />
 
@@ -133,7 +133,7 @@ export function ImplantArchDiagram() {
                     aria-label={`Voir le détail : ${point.title}`}
                     className={`hidden lg:flex absolute z-20 h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 transition-all ${point.dotPos} ${
                       isActive
-                        ? "scale-110 border-white bg-teal text-white shadow-[0_0_0_6px_rgba(14,124,134,0.22)]"
+                        ? "scale-110 border-white bg-teal text-white shadow-[0_0_0_6px_rgba(21,96,212,0.24)]"
                         : "border-teal/60 bg-canvas/95 text-teal-dark hover:scale-105 hover:bg-teal-tint"
                     }`}
                   >
@@ -156,7 +156,7 @@ export function ImplantArchDiagram() {
                     onClick={() => setActiveId(point.id)}
                     className={`group flex min-h-[44px] w-full flex-col rounded-2xl border p-4 text-left transition-all lg:absolute lg:z-30 lg:w-56 ${point.desktopPos} ${
                       isActive
-                        ? "border-teal bg-ice shadow-[0_14px_34px_-18px_rgba(14,124,134,0.45)]"
+                        ? "border-teal bg-ice shadow-[0_14px_34px_-18px_rgba(21,96,212,0.42)]"
                         : "border-ink/[0.08] bg-canvas/95 hover:border-teal/40 hover:bg-ice/60"
                     }`}
                   >

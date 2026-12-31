@@ -137,7 +137,17 @@ export function ClinicPage() {
            ══════════════════════════════════════════════ */}
         <section className="relative overflow-x-clip border-b border-ink/[0.08] bg-canvas px-4 pt-5 pb-10 sm:px-8 sm:pt-7 sm:pb-16">
           <div className="relative mx-auto max-w-6xl">
-            <div className="hero-glacial-stage relative overflow-hidden rounded-[2rem] border border-teal/15 px-5 pt-6 pb-8 shadow-[0_32px_70px_-34px_rgba(14,124,134,0.38)] sm:rounded-[2.5rem] sm:px-10 sm:pt-8 sm:pb-10 lg:min-h-[600px]">
+            <div className="hero-glacial-stage relative overflow-hidden rounded-[2rem] border border-teal/15 px-5 pt-6 pb-8 shadow-[0_32px_70px_-34px_rgba(21,96,212,0.38)] sm:rounded-[2.5rem] sm:px-10 sm:pt-8 sm:pb-10 lg:min-h-[600px]">
+              {/* Formes géométriques platine translucides flottantes (DENTAX) */}
+              <div
+                aria-hidden="true"
+                className="dentax-shape pointer-events-none absolute -top-10 -left-10 hidden h-44 w-44 rounded-[2.2rem] lg:block"
+              />
+              <div
+                aria-hidden="true"
+                className="dentax-shape pointer-events-none absolute right-10 bottom-20 hidden h-28 w-28 rotate-12 rounded-[1.8rem] opacity-70 lg:block"
+              />
+
               {/* Halo lumineux discret derrière l'implant 3D */}
               <div
                 aria-hidden="true"
@@ -212,7 +222,7 @@ export function ClinicPage() {
                     fill
                     priority
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 480px"
-                    className="object-contain mix-blend-multiply drop-shadow-[0_24px_38px_rgba(14,124,134,0.18)]"
+                    className="object-contain mix-blend-multiply drop-shadow-[0_24px_38px_rgba(21,96,212,0.18)]"
                   />
                 </motion.div>
 
@@ -243,7 +253,7 @@ export function ClinicPage() {
                   <div className="mt-5 flex flex-wrap items-center gap-3">
                     <a
                       href="#rendez-vous"
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(15,36,41,0.5)] transition-all hover:-translate-y-0.5 hover:bg-teal-dark"
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(15,20,28,0.5)] transition-all hover:-translate-y-0.5 hover:bg-teal-dark"
                     >
                       Prendre rendez-vous
                       <ArrowUpRight className="h-4 w-4" />
@@ -269,7 +279,7 @@ export function ClinicPage() {
                 </div>
 
                 {/* Carte interactive praticiens façon PedioDent (< 01 — 03 >) */}
-                <div className="w-full max-w-[330px] self-start rounded-2xl border border-teal/15 bg-canvas/92 p-4 shadow-[0_18px_40px_-24px_rgba(15,36,41,0.32)] backdrop-blur-md lg:self-auto">
+                <div className="w-full max-w-[330px] self-start rounded-2xl border border-teal/15 bg-canvas/92 p-4 shadow-[0_18px_40px_-24px_rgba(15,20,28,0.32)] backdrop-blur-md lg:self-auto">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold text-ink">
                       <button
@@ -339,7 +349,7 @@ export function ClinicPage() {
             <a
               href="#rendez-vous"
               aria-label="Prendre rendez-vous en ligne"
-              className="group absolute -bottom-7 left-1/2 z-30 hidden h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-canvas bg-teal text-white shadow-[0_14px_30px_-10px_rgba(14,124,134,0.65)] transition-transform hover:scale-105 md:flex"
+              className="group absolute -bottom-7 left-1/2 z-30 hidden h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-canvas bg-teal text-white shadow-[0_14px_30px_-10px_rgba(21,96,212,0.65)] transition-transform hover:scale-105 md:flex"
             >
               <svg
                 viewBox="0 0 100 100"
@@ -436,8 +446,17 @@ export function ClinicPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    className={`${step.bg} flex min-h-[250px] flex-col justify-between rounded-[2rem] border border-ink/[0.08] p-7 shadow-[0_14px_38px_-26px_rgba(14,124,134,0.22)]`}
+                    className={`${step.bg} relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/[0.08] p-7 shadow-[0_14px_38px_-26px_rgba(21,96,212,0.22)]`}
                   >
+                    {/* Numéro géant filigrane style DENTAX */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -top-3 right-4 select-none text-[6.5rem] font-bold leading-none tracking-[-0.06em] ${
+                        isDark ? "text-white/15" : "text-teal/[0.09]"
+                      }`}
+                    >
+                      {step.num}
+                    </span>
                     <div className="flex items-center justify-between">
                       <span
                         className={`rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] ${
@@ -518,7 +537,7 @@ export function ClinicPage() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid gap-6 lg:grid-cols-2">
               {/* Carte gauche : photos inclinées débordantes */}
-              <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/[0.08] bg-canvas p-7 shadow-[0_18px_46px_-30px_rgba(14,124,134,0.22)]">
+              <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/[0.08] bg-canvas p-7 shadow-[0_18px_46px_-30px_rgba(21,96,212,0.22)]">
                 <div className="relative mb-6 flex h-56 items-center justify-center">
                   <div className="relative h-44 w-56 -translate-x-10 -rotate-6 overflow-hidden rounded-2xl border-2 border-white shadow-lg">
                     <Image
@@ -559,7 +578,7 @@ export function ClinicPage() {
               </div>
 
               {/* Carte droite : nuage de pilules de soins */}
-              <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/[0.08] bg-canvas p-7 shadow-[0_18px_46px_-30px_rgba(14,124,134,0.22)]">
+              <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/[0.08] bg-canvas p-7 shadow-[0_18px_46px_-30px_rgba(21,96,212,0.22)]">
                 <div className="flex flex-wrap gap-2.5">
                   {SCOPE_PILLS.map((pill) => (
                     <span
@@ -596,7 +615,7 @@ export function ClinicPage() {
             BANDEAU SOMBRE TRIO SPÉCIALITÉS (inspiration Dentiva)
            ══════════════════════════════════════════════ */}
         <section className="border-b border-ink/[0.08] bg-canvas px-4 py-16 sm:px-8 sm:py-20">
-          <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white shadow-[0_28px_60px_-30px_rgba(15,36,41,0.55)] sm:rounded-[2.5rem] sm:px-10 sm:py-16">
+          <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white shadow-[0_28px_60px_-30px_rgba(15,20,28,0.55)] sm:rounded-[2.5rem] sm:px-10 sm:py-16">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="max-w-xl">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-teal-soft">
@@ -788,7 +807,7 @@ export function ClinicPage() {
               </h2>
             </div>
 
-            <div className="relative mt-8 aspect-[16/7] w-full overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice shadow-[0_18px_46px_-28px_rgba(14,124,134,0.22)]">
+            <div className="relative mt-8 aspect-[16/7] w-full overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice shadow-[0_18px_46px_-28px_rgba(21,96,212,0.22)]">
               <Image
                 src="/images/equipe-medecins.jpg"
                 alt="Portrait de l'équipe médicale Azur Dentaire"
@@ -913,7 +932,7 @@ export function ClinicPage() {
 
               {/* Carte sticky urgence / appel inspirée de designjoy.co */}
               <div className="lg:sticky lg:top-24 lg:self-start">
-                <div className="teal-mesh-card rounded-[2rem] p-7 text-white shadow-[0_24px_56px_-26px_rgba(14,124,134,0.6)]">
+                <div className="teal-mesh-card rounded-[2rem] p-7 text-white shadow-[0_24px_56px_-26px_rgba(21,96,212,0.6)]">
                   <span className="inline-flex items-center gap-2 rounded-full bg-urgent px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                     <span className="h-1.5 w-1.5 rounded-full bg-white pulse-urgent" />
                     Urgences 7j/7
@@ -964,7 +983,7 @@ export function ClinicPage() {
             className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-60"
             style={{
               background:
-                "radial-gradient(60% 100% at 50% 0%, rgba(77,182,190,0.32) 0%, transparent 72%)",
+                "radial-gradient(60% 100% at 50% 0%, rgba(106,163,255,0.32) 0%, transparent 72%)",
             }}
           />
 
@@ -992,7 +1011,7 @@ export function ClinicPage() {
             <div className="mx-auto mt-8 flex max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3.5">
               <Link
                 href="/rendez-vous"
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-teal px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(77,182,190,0.5)] transition-colors hover:bg-teal-soft hover:text-ink sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-teal px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(106,163,255,0.5)] transition-colors hover:bg-teal-soft hover:text-ink sm:w-auto"
               >
                 <Calendar className="h-4 w-4" />
                 Prendre rendez-vous
@@ -1016,7 +1035,7 @@ export function ClinicPage() {
       {/* Bouton flottant RDV */}
       <Link
         href="/rendez-vous"
-        className="fixed right-5 bottom-5 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(14,124,134,0.75)] transition-transform hover:-translate-y-0.5 hover:bg-teal-dark"
+        className="fixed right-5 bottom-5 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(21,96,212,0.75)] transition-transform hover:-translate-y-0.5 hover:bg-teal-dark"
       >
         <Calendar className="h-4 w-4" />
         <span className="hidden sm:inline">Prendre RDV</span>

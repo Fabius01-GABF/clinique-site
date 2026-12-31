@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Charte demandée : blanc pur, bleu glacial, sarcelle doux */
+  /* Charte DENTAX : blanc pur, gris platine bleuté, bleu cobalt électrique */
   --canvas: #ffffff;
-  --ice: #f2f8fa;
-  --ice-deep: #e3f1f5;
-  --teal: #0e7c86;
-  --teal-dark: #0b636b;
-  --teal-soft: #4db6be;
-  --teal-tint: #ebf7f8;
+  --ice: #f0f4fa;
+  --ice-deep: #e1e9f5;
+  --teal: #1560d4;
+  --teal-dark: #0b439e;
+  --teal-soft: #6aa3ff;
+  --teal-tint: #e8f0fe;
 
-  --ink: #0f2429;
-  --ink-soft: #3c565e;
-  --muted: #617a82;
-  --line: rgba(15, 36, 41, 0.09);
+  --ink: #0f141c;
+  --ink-soft: #3a4556;
+  --muted: #616f83;
+  --line: rgba(15, 20, 28, 0.08);
 
   --urgent: #c2410c;
   --urgent-bg: #fff4ee;
@@ -81,31 +81,31 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Carte conversion mesh gradient sarcelle / bleu glacial (designjoy.co) */
+/* Carte conversion mesh gradient bleu cobalt / ciel / platine (DENTAX) */
 .teal-mesh-card {
   background:
-    radial-gradient(80% 70% at 15% 10%, rgba(77, 182, 190, 0.92) 0%, transparent 60%),
-    radial-gradient(75% 85% at 90% 18%, rgba(14, 124, 134, 0.95) 0%, transparent 62%),
-    radial-gradient(85% 90% at 50% 95%, rgba(11, 99, 107, 1) 0%, transparent 72%),
-    #0e7c86;
+    radial-gradient(80% 70% at 15% 10%, rgba(106, 163, 255, 0.92) 0%, transparent 58%),
+    radial-gradient(75% 85% at 90% 18%, rgba(21, 96, 212, 0.96) 0%, transparent 62%),
+    radial-gradient(85% 90% at 50% 95%, rgba(11, 67, 158, 1) 0%, transparent 72%),
+    #1560d4;
 }
 
 .ice-mesh-card {
   background:
-    radial-gradient(80% 70% at 85% 15%, rgba(77, 182, 190, 0.25) 0%, transparent 60%),
-    radial-gradient(80% 75% at 12% 90%, rgba(14, 124, 134, 0.14) 0%, transparent 65%),
-    #f5fafb;
+    radial-gradient(82% 72% at 88% 12%, rgba(106, 163, 255, 0.24) 0%, transparent 58%),
+    radial-gradient(80% 75% at 10% 92%, rgba(21, 96, 212, 0.12) 0%, transparent 64%),
+    #f2f5fb;
 }
 
-/* Points de repère aux 4 coins des cellules (inspiration unitedcarriers.com) */
+/* Points de repère aux 4 coins des cellules */
 .corner-dot-cell {
   position: relative;
-  border: 1px solid rgba(15, 36, 41, 0.09);
+  border: 1px solid rgba(15, 20, 28, 0.08);
   margin: -0.5px;
   transition: background-color 0.25s ease;
 }
 .corner-dot-cell:hover {
-  background: #f2f8fa;
+  background: #f0f4fa;
 }
 .corner-dot-cell::before,
 .corner-dot-cell::after {
@@ -114,7 +114,7 @@ body {
   width: 3px;
   height: 3px;
   border-radius: 9999px;
-  background: rgba(14, 124, 134, 0.45);
+  background: rgba(21, 96, 212, 0.48);
 }
 .corner-dot-cell::before {
   top: 7px;
@@ -143,20 +143,27 @@ body {
   }
 }
 
-/* Dégradé éditorial sarcelle doux (Atelier de dégradés) */
+/* Dégradé éditorial bleu cobalt électrique (DENTAX) */
 .text-teal-gradient {
-  background: linear-gradient(115deg, #0b636b 0%, #0e7c86 50%, #2ca7b2 100%);
+  background: linear-gradient(115deg, #0b439e 0%, #1560d4 52%, #5e9cff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Grille médicale très subtile */
+/* Grille architecturale verticale ultra-subtile (DENTAX) */
 .medical-grid {
   background-image:
-    linear-gradient(to right, rgba(14, 124, 134, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 124, 134, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(21, 96, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 96, 212, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Formes géométriques platine translucides flottantes (DENTAX) */
+.dentax-shape {
+  background: linear-gradient(145deg, rgba(225, 233, 245, 0.78) 0%, rgba(240, 244, 250, 0.35) 100%);
+  border: 1px solid rgba(21, 96, 212, 0.08);
+  box-shadow: 0 24px 60px -30px rgba(21, 96, 212, 0.22);
 }
 
 /* Animation Atelier : soulignement progressif */
@@ -171,13 +178,13 @@ body {
   color: var(--teal);
 }
 
-/* Animation Atelier : pulsation calme (ouvert / urgences) */
+/* Animation Atelier : pulsation calme cobalt */
 @keyframes calm-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(14, 124, 134, 0.45);
+    box-shadow: 0 0 0 0 rgba(21, 96, 212, 0.48);
   }
   100% {
-    box-shadow: 0 0 0 12px rgba(14, 124, 134, 0);
+    box-shadow: 0 0 0 12px rgba(21, 96, 212, 0);
   }
 }
 .pulse-teal {
@@ -288,9 +295,9 @@ details.faq-item summary::-webkit-details-marker {
   background: linear-gradient(
     125deg,
     #ffffff 0%,
-    #f2f8fa 28%,
-    #e5f3f6 52%,
-    #f5fafb 76%,
+    #f0f4fa 28%,
+    #e2eaf7 52%,
+    #f4f7fc 76%,
     #ffffff 100%
   );
   background-size: 220% 220%;
@@ -311,7 +318,7 @@ details.faq-item summary::-webkit-details-marker {
   height: 42vw;
   max-width: 560px;
   max-height: 560px;
-  background: radial-gradient(circle, rgba(77, 182, 190, 0.22) 0%, rgba(77, 182, 190, 0) 70%);
+  background: radial-gradient(circle, rgba(106, 163, 255, 0.28) 0%, rgba(106, 163, 255, 0) 70%);
   animation: orb-float-a 14s ease-in-out infinite;
 }
 
@@ -322,7 +329,7 @@ details.faq-item summary::-webkit-details-marker {
   height: 46vw;
   max-width: 620px;
   max-height: 620px;
-  background: radial-gradient(circle, rgba(14, 124, 134, 0.14) 0%, rgba(14, 124, 134, 0) 70%);
+  background: radial-gradient(circle, rgba(21, 96, 212, 0.14) 0%, rgba(21, 96, 212, 0) 70%);
   animation: orb-float-b 18s ease-in-out infinite;
 }
 
@@ -333,7 +340,7 @@ details.faq-item summary::-webkit-details-marker {
   height: 28vw;
   max-width: 380px;
   max-height: 380px;
-  background: radial-gradient(circle, rgba(190, 232, 238, 0.42) 0%, rgba(190, 232, 238, 0) 72%);
+  background: radial-gradient(circle, rgba(198, 216, 245, 0.5) 0%, rgba(198, 216, 245, 0) 72%);
   animation: orb-float-a 20s ease-in-out infinite reverse;
 }
 
@@ -356,11 +363,12 @@ details.faq-item summary::-webkit-details-marker {
   animation: spin-slow 18s linear infinite;
 }
 
-/* Fond studio bleu glacial pour la scène hero 3D (inspiration Dentiva) */
+/* Fond studio platine-cobalt pour la scène hero 3D (DENTAX) */
 .hero-glacial-stage {
   background:
-    radial-gradient(62% 55% at 50% 44%, rgba(255, 255, 255, 0.72) 0%, rgba(234, 245, 248, 0.35) 55%, transparent 80%),
-    linear-gradient(155deg, #d8ecf1 0%, #e4f2f6 48%, #d2e9ef 100%);
+    radial-gradient(58% 54% at 50% 42%, rgba(255, 255, 255, 0.88) 0%, rgba(240, 244, 250, 0.42) 55%, transparent 80%),
+    radial-gradient(45% 45% at 88% 12%, rgba(106, 163, 255, 0.24) 0%, transparent 72%),
+    linear-gradient(155deg, #e7eef8 0%, #f1f5fb 50%, #dde6f4 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

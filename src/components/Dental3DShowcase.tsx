@@ -15,7 +15,7 @@ const TECH_MODULES = [
     desc: "Une caméra intra-orale ultra-précise modélise votre dentition en quelques minutes, sans inconfort, pour planifier couronnes et aligneurs.",
     metric: "Précision 20 µm",
     image: "/images/scanner-3d.jpg",
-    color: 0x0e7c86,
+    color: 0x1560d4,
     icon: ScanLine,
   },
   {
@@ -26,7 +26,7 @@ const TECH_MODULES = [
     desc: "Chaque instrument suit un cycle complet autoclave Classe B en sachet scellé individuel avant d'arriver en salle de soin.",
     metric: "100% traçable",
     image: "/images/sterilisation-lab.jpg",
-    color: 0x2ca7b2,
+    color: 0x2e7cf6,
     icon: ShieldCheck,
   },
   {
@@ -37,7 +37,7 @@ const TECH_MODULES = [
     desc: "Visualisez l'évolution de votre alignement étape par étape avant même de porter votre première gouttière transparente.",
     metric: "Sur mesure",
     image: "/images/sourire-patient.jpg",
-    color: 0x0b636b,
+    color: 0x0b439e,
     icon: Layers,
   },
   {
@@ -48,7 +48,7 @@ const TECH_MODULES = [
     desc: "Un espace pensé comme un lieu de calme : lumière naturelle, fauteuil ergonomique et anesthésie progressive sans brusquerie.",
     metric: "Soin serein",
     image: "/images/espace-attente.jpg",
-    color: 0x4db6be,
+    color: 0x6aa3ff,
     icon: Sparkles,
   },
 ];
@@ -102,11 +102,11 @@ export function Dental3DShowcase() {
     keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x4db6be, 8, 18);
+    const rimLight = new THREE.PointLight(0x6aa3ff, 8, 18);
     rimLight.position.set(-4, -2, 3);
     scene.add(rimLight);
 
-    const accentLight = new THREE.PointLight(0x0e7c86, 10, 16);
+    const accentLight = new THREE.PointLight(0x1560d4, 10, 16);
     accentLight.position.set(3.5, 2.5, 2.5);
     scene.add(accentLight);
 
@@ -136,14 +136,14 @@ export function Dental3DShowcase() {
       clearcoat: 1.0,
       clearcoatRoughness: 0.06,
       sheen: 0.6,
-      sheenColor: new THREE.Color(0x4db6be),
+      sheenColor: new THREE.Color(0x6aa3ff),
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     group.add(coreMesh);
 
     // Enveloppe wireframe de scan 3D numérique
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x0e7c86,
+      color: 0x1560d4,
       wireframe: true,
       transparent: true,
       opacity: 0.14,
@@ -156,7 +156,7 @@ export function Dental3DShowcase() {
 
     // 3 anneaux orbitaux de précision (scanner 3D)
     const ring1Mat = new THREE.MeshStandardMaterial({
-      color: 0x0e7c86,
+      color: 0x1560d4,
       metalness: 0.7,
       roughness: 0.2,
       transparent: true,
@@ -170,7 +170,7 @@ export function Dental3DShowcase() {
     group.add(ring1);
 
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 0x4db6be,
+      color: 0x6aa3ff,
       metalness: 0.5,
       roughness: 0.25,
       transparent: true,
@@ -187,7 +187,7 @@ export function Dental3DShowcase() {
     const ring3 = new THREE.Mesh(
       new THREE.TorusGeometry(1.82, 0.01, 12, 90),
       new THREE.MeshBasicMaterial({
-        color: 0x0b636b,
+        color: 0x0b439e,
         transparent: true,
         opacity: 0.3,
       })
@@ -209,7 +209,7 @@ export function Dental3DShowcase() {
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0x0e7c86,
+      color: 0x1560d4,
       size: 0.045,
       transparent: true,
       opacity: 0.55,
@@ -310,13 +310,13 @@ export function Dental3DShowcase() {
 
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Scène 3D WebGL interactive */}
-          <div className="relative overflow-hidden rounded-3xl border border-teal/15 bg-gradient-to-br from-canvas via-ice to-ice-deep/70 shadow-[0_24px_60px_-30px_rgba(14,124,134,0.28)]">
+          <div className="relative overflow-hidden rounded-3xl border border-teal/15 bg-gradient-to-br from-canvas via-ice to-ice-deep/70 shadow-[0_24px_60px_-30px_rgba(21,96,212,0.28)]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(50% 50% at 50% 50%, rgba(77,182,190,0.22) 0%, rgba(255,255,255,0) 72%)",
+                  "radial-gradient(50% 50% at 50% 50%, rgba(106,163,255,0.24) 0%, rgba(255,255,255,0) 72%)",
               }}
             />
             <div
@@ -369,7 +369,7 @@ export function Dental3DShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_18px_42px_-28px_rgba(14,124,134,0.22)]"
+                className="overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas shadow-[0_18px_42px_-28px_rgba(21,96,212,0.22)]"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-ice">
                   <Image

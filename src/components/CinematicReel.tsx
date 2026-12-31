@@ -111,7 +111,7 @@ export function CinematicReel() {
         {/* Cadre vidéo cinématographique élargi au scroll */}
         <motion.div
           style={{ scale, borderRadius: radius }}
-          className="relative aspect-[16/9] w-full overflow-hidden border border-ink/[0.08] bg-ink shadow-[0_30px_70px_-34px_rgba(15,36,41,0.42)] will-change-transform"
+          className="relative aspect-[16/9] w-full overflow-hidden border border-ink/[0.08] bg-ink shadow-[0_30px_70px_-34px_rgba(15,20,28,0.42)] will-change-transform"
         >
           <AnimatePresence mode="wait">
             <motion.div

@@ -44,20 +44,20 @@ export function ClinicHeader() {
         style={{
           scaleX: progress,
           background:
-            "linear-gradient(90deg, #0b636b 0%, #0e7c86 55%, #4db6be 100%)",
+            "linear-gradient(90deg, #0b439e 0%, #1560d4 55%, #6aa3ff 100%)",
         }}
       />
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-ink/[0.08] bg-canvas/90 py-2.5 shadow-[0_8px_30px_-20px_rgba(15,36,41,0.18)] backdrop-blur-xl"
+            ? "border-b border-ink/[0.08] bg-canvas/90 py-2.5 shadow-[0_8px_30px_-20px_rgba(15,20,28,0.18)] backdrop-blur-xl"
             : "bg-canvas/75 py-3.5 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal text-white shadow-[0_8px_20px_-10px_rgba(14,124,134,0.65)]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal text-white shadow-[0_8px_20px_-10px_rgba(21,96,212,0.65)]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -113,7 +113,7 @@ export function ClinicHeader() {
 
             <Link
               href="/rendez-vous"
-              className="hidden min-h-[44px] items-center justify-center rounded-full bg-teal px-5 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(14,124,134,0.65)] transition-all hover:-translate-y-0.5 hover:bg-teal-dark sm:inline-flex"
+              className="hidden min-h-[44px] items-center justify-center rounded-full bg-teal px-5 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(21,96,212,0.65)] transition-all hover:-translate-y-0.5 hover:bg-teal-dark sm:inline-flex"
             >
               Prendre RDV
             </Link>

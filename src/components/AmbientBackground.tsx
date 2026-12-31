@@ -91,7 +91,7 @@ export function AmbientBackground() {
           const dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
             const opacity = (1 - dist / maxDist) * 0.22;
-            ctx.strokeStyle = `rgba(14, 124, 134, ${opacity.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(21, 96, 212, ${opacity.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -100,10 +100,10 @@ export function AmbientBackground() {
           }
         }
 
-        // Nœud lumineux sarcelle doux
+        // Nœud lumineux bleu cobalt doux
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(14, 124, 134, ${a.alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(21, 96, 212, ${a.alpha.toFixed(3)})`;
         ctx.fill();
       }
 

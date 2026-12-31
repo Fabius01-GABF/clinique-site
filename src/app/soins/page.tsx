@@ -44,7 +44,7 @@ export default function SoinsPage() {
               <article
                 key={spec.id}
                 id={spec.id}
-                className="grid scroll-mt-28 gap-6 rounded-3xl border border-ink/[0.08] bg-ice/45 p-6 transition-shadow hover:shadow-[0_18px_42px_-26px_rgba(14,124,134,0.22)] lg:grid-cols-[1.1fr_0.9fr] lg:p-8"
+                className="grid scroll-mt-28 gap-6 rounded-3xl border border-ink/[0.08] bg-ice/45 p-6 transition-shadow hover:shadow-[0_18px_42px_-26px_rgba(21,96,212,0.22)] lg:grid-cols-[1.1fr_0.9fr] lg:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">

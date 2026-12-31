@@ -81,7 +81,7 @@ export function CareManifesto() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(46% 60% at 50% 50%, rgba(77,182,190,0.14) 0%, rgba(255,255,255,0) 72%)",
+            "radial-gradient(46% 60% at 50% 50%, rgba(106,163,255,0.18) 0%, rgba(255,255,255,0) 72%)",
         }}
       />
 
