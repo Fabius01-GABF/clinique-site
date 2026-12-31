@@ -42,6 +42,8 @@ import { CinematicReel } from "@/components/CinematicReel";
 import { ImplantArchDiagram } from "@/components/ImplantArchDiagram";
 import { BeforeAfterShowcase } from "@/components/BeforeAfterShowcase";
 import { FearListSection } from "@/components/FearListSection";
+import { RippleShowcase } from "@/components/RippleShowcase";
+import { FloatingMorphDock } from "@/components/FloatingMorphDock";
 
 const SCOPE_PILLS = [
   "Bilan complet",
@@ -637,6 +639,11 @@ export function ClinicPage() {
         </section>
 
         {/* ══════════════════════════════════════════════
+            SCÈNE RIPPLE CONCENTRIQUE (Ripple-Effect.mp4)
+           ══════════════════════════════════════════════ */}
+        <RippleShowcase />
+
+        {/* ══════════════════════════════════════════════
             AVANT / APRÈS INTERACTIF (SMILÉA × DENTAX)
            ══════════════════════════════════════════════ */}
         <BeforeAfterShowcase />
@@ -987,14 +994,8 @@ export function ClinicPage() {
 
       <ClinicFooter />
 
-      {/* Bouton flottant RDV */}
-      <Link
-        href="/rendez-vous"
-        className="fixed right-5 bottom-5 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(21,96,212,0.75)] transition-transform hover:-translate-y-0.5 hover:bg-teal-dark"
-      >
-        <Calendar className="h-4 w-4" />
-        <span className="hidden sm:inline">Prendre RDV</span>
-      </Link>
+      {/* Dock d'action flottant dépliable (Scene.mp4) */}
+      <FloatingMorphDock />
 
       {/* Modale détail d'une spécialité */}
       <AnimatePresence>
