@@ -29,22 +29,37 @@ export function ClinicFooter() {
               </li>
               <li>
                 <Link href="/soins" className="hover:text-teal-dark">
-                  Nos soins & tarifs
+                  Nos soins &amp; tarifs
+                </Link>
+              </li>
+              <li>
+                <Link href="/premiere-visite" className="hover:text-teal-dark">
+                  Première visite
                 </Link>
               </li>
               <li>
                 <Link href="/equipe" className="hover:text-teal-dark">
-                  Équipe & hygiène
+                  Équipe &amp; hygiène
                 </Link>
               </li>
               <li>
-                <Link href="/rendez-vous" className="hover:text-teal-dark">
-                  Prendre rendez-vous
+                <Link href="/conseils" className="hover:text-teal-dark">
+                  Conseils &amp; prévention
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-teal-dark">
-                  Urgences & accès
+                <Link href="/entreprises" className="hover:text-teal-dark">
+                  Offre entreprises
+                </Link>
+              </li>
+              <li>
+                <Link href="/urgence" className="font-medium text-urgent hover:underline">
+                  Urgences (112 / 118)
+                </Link>
+              </li>
+              <li>
+                <Link href="/confidentialite" className="hover:text-teal-dark">
+                  Confidentialité &amp; mentions
                 </Link>
               </li>
             </ul>

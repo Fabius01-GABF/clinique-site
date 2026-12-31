@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "framer-motion";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { FloatingMorphDock } from "@/components/FloatingMorphDock";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -37,7 +38,10 @@ export default function RootLayout({
         <a href="#contenu-principal" className="skip-link">
           Aller au contenu principal
         </a>
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionConfig reducedMotion="user">
+          {children}
+          <FloatingMorphDock />
+        </MotionConfig>
       </body>
     </html>
   );

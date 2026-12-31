@@ -43,7 +43,6 @@ import { ImplantArchDiagram } from "@/components/ImplantArchDiagram";
 import { BeforeAfterShowcase } from "@/components/BeforeAfterShowcase";
 import { FearListSection } from "@/components/FearListSection";
 import { RippleShowcase } from "@/components/RippleShowcase";
-import { FloatingMorphDock } from "@/components/FloatingMorphDock";
 
 const SCOPE_PILLS = [
   "Bilan complet",
@@ -1045,9 +1044,6 @@ export function ClinicPage() {
       </main>
 
       <ClinicFooter />
-
-      {/* Dock d'action flottant dépliable (Scene.mp4) */}
-      <FloatingMorphDock />
 
       {/* Modale détail d'une spécialité */}
       <AnimatePresence>
