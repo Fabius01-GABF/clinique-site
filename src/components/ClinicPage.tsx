@@ -31,8 +31,11 @@ import {
   URGENCY_SIGNS,
 } from "@/lib/clinic-data";
 import { ClinicHeader } from "@/components/ClinicHeader";
+import { ClinicFooter } from "@/components/ClinicFooter";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { AppointmentBooking } from "@/components/AppointmentBooking";
+import { CareManifesto } from "@/components/CareManifesto";
+import { SpecialtiesInteractive } from "@/components/SpecialtiesInteractive";
 
 export function ClinicPage() {
   const [specFilter, setSpecFilter] = useState<SpecialtyCategory>("all");
@@ -244,11 +247,16 @@ export function ClinicPage() {
         </section>
 
         {/* ══════════════════════════════════════════════
-            01 — SPÉCIALITÉS & SOINS
+            MANIFESTE SCROLL-SCRUBBED + MARQUEE
+           ══════════════════════════════════════════════ */}
+        <CareManifesto />
+
+        {/* ══════════════════════════════════════════════
+            01 — SPÉCIALITÉS & SOINS (Index curseur interactif)
            ══════════════════════════════════════════════ */}
         <section
           id="specialites"
-          className="scroll-mt-24 border-b border-ink/[0.06] bg-canvas py-20 sm:py-24"
+          className="scroll-mt-24 border-b border-ink/[0.06] bg-ice/55 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -260,6 +268,9 @@ export function ClinicPage() {
                   Tous vos soins dentaires,{" "}
                   <span className="text-teal-gradient">au même endroit.</span>
                 </h2>
+                <p className="mt-2 hidden font-mono text-[11px] uppercase tracking-[0.12em] text-muted lg:block">
+                  Survolez un soin pour afficher son aperçu
+                </p>
               </div>
 
               <div
@@ -279,7 +290,7 @@ export function ClinicPage() {
                       className={`min-h-[40px] rounded-full px-4 text-[13px] font-medium transition-all ${
                         active
                           ? "bg-teal text-white shadow-xs"
-                          : "border border-ink/10 bg-ice/60 text-ink-soft hover:border-teal/40 hover:text-teal-dark"
+                          : "border border-ink/10 bg-canvas text-ink-soft hover:border-teal/40 hover:text-teal-dark"
                       }`}
                     >
                       {f.label}
@@ -289,49 +300,11 @@ export function ClinicPage() {
               </div>
             </div>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredSpecs.map((spec) => (
-                <motion.article
-                  layout
-                  key={spec.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.35 }}
-                  className="group flex flex-col justify-between rounded-3xl border border-ink/[0.08] bg-ice/45 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/35 hover:bg-canvas hover:shadow-[0_18px_40px_-24px_rgba(14,124,134,0.28)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full bg-ice-deep px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal-dark">
-                        {spec.index} · {spec.categoryLabel}
-                      </span>
-                      <span className="font-mono text-[11px] text-muted">
-                        {spec.duration}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
-                      {spec.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {spec.short}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-ink/[0.07] pt-4">
-                    <span className="text-sm font-semibold text-teal-dark">
-                      {spec.priceFrom}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSpec(spec)}
-                      className="link-underline inline-flex items-center gap-1 text-sm font-medium text-ink"
-                    >
-                      Voir le détail
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </motion.article>
-              ))}
+            <div className="mt-10">
+              <SpecialtiesInteractive
+                items={filteredSpecs}
+                onSelect={(spec) => setSelectedSpec(spec)}
+              />
             </div>
           </div>
         </section>
@@ -681,26 +654,8 @@ export function ClinicPage() {
         </section>
       </main>
 
-      {/* Footer sobre */}
-      <footer className="border-t border-ink/[0.08] bg-ice py-12">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div>
-            <p className="text-[15px] font-semibold text-ink">
-              {CLINIC.name} — {CLINIC.subtitle}
-            </p>
-            <p className="mt-1 text-xs text-muted">
-              {CLINIC.address} · {CLINIC.phone} · {CLINIC.email}
-            </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-muted ring-1 ring-ink/[0.07]">
-              <ShieldCheck className="h-3 w-3 text-teal" />
-              {CLINIC.demoNote}
-            </p>
-          </div>
-          <p className="text-xs text-muted">
-            © 2026 {CLINIC.name} · Conçu par GABF GRAPHIKA
-          </p>
-        </div>
-      </footer>
+      {/* Footer multi-colonnes */}
+      <ClinicFooter />
 
       {/* Bouton flottant RDV / WhatsApp */}
       <a

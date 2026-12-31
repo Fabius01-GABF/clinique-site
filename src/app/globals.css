@@ -168,13 +168,32 @@ details.faq-item summary::-webkit-details-marker {
   outline-offset: 2px;
 }
 
+/* Marquee infini fluide */
+@keyframes clinic-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.clinic-marquee {
+  animation: clinic-marquee-scroll 30s linear infinite;
+}
+
+.clinic-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .pulse-teal,
   .pulse-urgent,
-  .urgent-rim {
+  .urgent-rim,
+  .clinic-marquee {
     animation: none !important;
   }
   .link-underline {
