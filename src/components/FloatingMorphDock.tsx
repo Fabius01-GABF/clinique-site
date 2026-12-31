@@ -96,6 +96,7 @@ export function FloatingMorphDock() {
                   >
                     <Link
                       href={item.href}
+                      prefetch={false}
                       onClick={() => setOpen(false)}
                       aria-label={item.label}
                       title={item.label}
