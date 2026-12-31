@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Rotate3d } from "lucide-react";
 import { useState } from "react";
+import { ImplantArch3D } from "@/components/ImplantArch3D";
 
 interface ArchPoint {
   id: string;
@@ -96,31 +96,32 @@ export function ImplantArchDiagram() {
         {/* Zone schématique interactive : 4 callouts autour du visuel 3D sur desktop */}
         <div className="relative mt-10 lg:mt-14">
           <div className="relative mx-auto max-w-4xl lg:min-h-[460px] lg:px-40">
-            {/* Image centrale 3D */}
+            {/* Scène centrale 3D WebGL en rotation continue */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5 }}
-              className="relative mx-auto aspect-[16/9] w-full overflow-hidden rounded-[2rem] bg-canvas"
+              className="relative mx-auto aspect-[16/10] w-full overflow-hidden rounded-[2rem] border border-teal/15 bg-gradient-to-b from-canvas via-ice/65 to-ice-deep/55 shadow-[0_24px_56px_-30px_rgba(21,96,212,0.28)]"
             >
-              {/* Halo sarcelle très doux derrière la maquette */}
+              {/* Halo cobalt très doux derrière l'arcade 3D */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(50% 50% at 55% 48%, rgba(106,163,255,0.24) 0%, rgba(255,255,255,0) 72%)",
+                    "radial-gradient(50% 50% at 52% 48%, rgba(106,163,255,0.26) 0%, rgba(255,255,255,0) 72%)",
                 }}
               />
 
-              <Image
-                src="/images/arch-implant-diagram.jpg"
-                alt="Schéma 3D d'une arcade dentaire avec implant en titane et couronne céramique"
-                fill
-                sizes="(max-width: 1024px) 95vw, 720px"
-                className="relative z-10 object-contain mix-blend-multiply"
-              />
+              <div className="relative z-10 h-full w-full">
+                <ImplantArch3D />
+              </div>
+
+              <span className="pointer-events-none absolute bottom-3.5 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-teal/15 bg-canvas/85 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-dark backdrop-blur-md">
+                <Rotate3d className="h-3.5 w-3.5" />
+                3D en rotation · Glisser pour orienter
+              </span>
 
               {/* Points repères interactifs sur le schéma (desktop) */}
               {ARCH_POINTS.map((point) => {
@@ -220,7 +221,7 @@ export function ImplantArchDiagram() {
           </motion.div>
 
           <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            Visuel 3D d&apos;illustration · Plan de traitement personnalisé sur devis
+            Modélisation 3D interactive · Plan de traitement personnalisé sur devis
           </p>
         </div>
       </div>

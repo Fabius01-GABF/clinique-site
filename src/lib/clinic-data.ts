@@ -170,6 +170,7 @@ export const DOCTORS = [
     experience: "12 ans d'exercice",
     languages: "Français · Anglais · Fon",
     accent: "from-[#1560d4] to-[#6aa3ff]",
+    photo: "/images/dr-amivi.jpg",
   },
   {
     id: "dr-kofi",
@@ -180,6 +181,7 @@ export const DOCTORS = [
     experience: "9 ans d'exercice",
     languages: "Français · Anglais",
     accent: "from-[#0b439e] to-[#2e7cf6]",
+    photo: "/images/dr-kofi.jpg",
   },
   {
     id: "dr-nadine",
@@ -190,6 +192,7 @@ export const DOCTORS = [
     experience: "7 ans d'exercice",
     languages: "Français · Fon · Yoruba",
     accent: "from-[#2d74e8] to-[#8cb8ff]",
+    photo: "/images/dr-nadine.jpg",
   },
 ];
 

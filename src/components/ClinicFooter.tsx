@@ -78,7 +78,17 @@ export function ClinicFooter() {
             <ShieldCheck className="h-3.5 w-3.5 text-teal" />
             {CLINIC.demoNote}
           </p>
-          <p>© 2026 {CLINIC.name} · Conçu par GABF GRAPHIKA</p>
+          <p className="text-xs text-muted">
+            © 2026 {CLINIC.name} · Conçu &amp; développé avec passion par{" "}
+            <a
+              href="https://gabf-graphika.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink underline decoration-teal/50 underline-offset-4 transition-colors hover:text-teal"
+            >
+              GABF GRAPHIKA
+            </a>
+          </p>
         </div>
       </div>
     </footer>

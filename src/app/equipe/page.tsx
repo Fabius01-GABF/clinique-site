@@ -58,26 +58,32 @@ export default function EquipePage() {
             {DOCTORS.map((doc) => (
               <article
                 key={doc.id}
-                className="flex flex-col justify-between rounded-3xl border border-ink/[0.08] bg-ice/50 p-7"
+                className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice/50 transition-shadow hover:shadow-[0_18px_44px_-24px_rgba(21,96,212,0.26)]"
               >
                 <div>
-                  <div
-                    className={`flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ${doc.accent} text-2xl font-bold text-white shadow-sm`}
-                  >
-                    {doc.initials}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ice">
+                    <Image
+                      src={doc.photo}
+                      alt={`Portrait de ${doc.name}`}
+                      fill
+                      sizes="(max-width: 768px) 95vw, 360px"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <h2 className="mt-6 text-xl font-bold text-ink">
-                    {doc.name}
-                  </h2>
-                  <p className="text-sm font-medium text-teal-dark">
-                    {doc.role}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {doc.focus}
-                  </p>
+                  <div className="p-7 pb-0">
+                    <h2 className="text-xl font-bold text-ink">
+                      {doc.name}
+                    </h2>
+                    <p className="text-sm font-medium text-teal-dark">
+                      {doc.role}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {doc.focus}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 space-y-2 border-t border-ink/[0.08] pt-4 font-mono text-[11px] text-muted">
+                <div className="m-7 mt-6 space-y-2 border-t border-ink/[0.08] pt-4 font-mono text-[11px] text-muted">
                   <p>{doc.experience}</p>
                   <p>Langues : {doc.languages}</p>
                 </div>

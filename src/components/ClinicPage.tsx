@@ -275,10 +275,14 @@ export function ClinicPage() {
                         transition={{ duration: 0.2 }}
                         className="mt-3 flex items-center gap-3"
                       >
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${activeDoc.accent} text-xs font-bold text-white`}
-                        >
-                          {activeDoc.initials}
+                        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-teal/15 bg-ice">
+                          <Image
+                            src={activeDoc.photo}
+                            alt={`Portrait de ${activeDoc.name}`}
+                            fill
+                            sizes="44px"
+                            className="object-cover object-top"
+                          />
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-[13.5px] font-bold text-ink">
@@ -785,22 +789,31 @@ export function ClinicPage() {
               {DOCTORS.map((doc) => (
                 <div
                   key={doc.id}
-                  className="rounded-3xl border border-ink/[0.08] bg-canvas p-6"
+                  className="group overflow-hidden rounded-3xl border border-ink/[0.08] bg-canvas transition-shadow hover:shadow-[0_18px_44px_-24px_rgba(21,96,212,0.28)]"
                 >
-                  <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${doc.accent} text-lg font-bold text-white`}
-                  >
-                    {doc.initials}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-ice">
+                    <Image
+                      src={doc.photo}
+                      alt={`Portrait de ${doc.name}`}
+                      fill
+                      sizes="(max-width: 768px) 95vw, 360px"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-ink">
-                    {doc.name}
-                  </h3>
-                  <p className="text-sm font-medium text-teal-dark">
-                    {doc.role}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                    {doc.focus}
-                  </p>
+                  <div className="p-6">
+                    <h3 className="text-lg font-bold text-ink">
+                      {doc.name}
+                    </h3>
+                    <p className="text-sm font-medium text-teal-dark">
+                      {doc.role}
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {doc.focus}
+                    </p>
+                    <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                      {doc.experience} · {doc.languages}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -937,56 +950,95 @@ export function ClinicPage() {
         </section>
 
         {/* ══════════════════════════════════════════════
-            BANDEAU FINALE RADAR RINGS (optimisé mobile)
+            BANDEAU PRÉ-FOOTER PREMIUM (DENTAX × SMILÉA)
            ══════════════════════════════════════════════ */}
-        <section className="radar-rings relative overflow-hidden bg-ink px-5 py-16 text-center text-white sm:px-8 sm:py-28">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-60"
-            style={{
-              background:
-                "radial-gradient(60% 100% at 50% 0%, rgba(106,163,255,0.32) 0%, transparent 72%)",
-            }}
-          />
+        <section className="relative overflow-hidden bg-canvas px-4 py-16 sm:px-8 sm:py-24">
+          <div className="radar-rings relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[0_32px_70px_-30px_rgba(15,20,28,0.65)] sm:rounded-[2.5rem] sm:p-12 lg:p-16">
+            {/* Halos cobalt doux */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full opacity-55 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(106,163,255,0.65) 0%, rgba(21,96,212,0) 70%)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full opacity-40 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(21,96,212,0.85) 0%, rgba(21,96,212,0) 70%)",
+              }}
+            />
 
-          <div className="relative z-10 mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-teal-soft backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-soft pulse-teal" />
-              {CLINIC.city}
-            </span>
+            <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-teal-soft backdrop-blur-sm">
+                  <span className="h-2 w-2 rounded-full bg-teal-soft pulse-teal" />
+                  Votre première visite
+                </span>
 
-            <h2 className="mt-5 text-balance text-[clamp(2rem,8.5vw,3.8rem)] font-bold leading-[1.06] tracking-[-0.035em]">
-              Prêt à retrouver un sourire{" "}
-              <span className="font-serif-editorial text-[1.15em] font-normal text-teal-soft">
-                serein ?
-              </span>
-            </h2>
+                <h2 className="mt-5 text-balance text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.04em]">
+                  Prêt à retrouver un sourire{" "}
+                  <span className="font-serif-editorial font-normal text-teal-soft">
+                    serein ?
+                  </span>
+                </h2>
 
-            <p className="mx-auto mt-4 max-w-md text-balance text-[14.5px] leading-relaxed text-white/75 sm:text-[15.5px]">
-              {CLINIC.address}
-              <br className="sm:hidden" />
-              <span className="hidden sm:inline"> · </span>
-              Parking privé gratuit devant la clinique.
-            </p>
+                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/75">
+                  Réservez en ligne sans paiement d&apos;avance. Confirmation
+                  rapide par téléphone ou WhatsApp, parking privé gratuit devant
+                  le cabinet.
+                </p>
 
-            {/* Boutons pleine largeur propres sur mobile, en ligne sur desktop */}
-            <div className="mx-auto mt-8 flex max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3.5">
-              <Link
-                href="/rendez-vous"
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-teal px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(106,163,255,0.5)] transition-colors hover:bg-teal-soft hover:text-ink sm:w-auto"
-              >
-                <Calendar className="h-4 w-4" />
-                Prendre rendez-vous
-              </Link>
-              <a
-                href="https://maps.google.com/?q=Haie+Vive+Cotonou"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-[14.5px] font-medium text-white backdrop-blur-sm hover:bg-white/15 sm:w-auto"
-              >
-                <Navigation className="h-4 w-4" />
-                Itinéraire
-              </a>
+                <div className="mt-7 flex flex-wrap gap-2.5 text-xs text-white/80">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
+                    <MapPin className="h-3.5 w-3.5 text-teal-soft" />
+                    {CLINIC.address}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 font-mono">
+                    <Phone className="h-3.5 w-3.5 text-teal-soft" />
+                    {CLINIC.phone}
+                  </span>
+                </div>
+              </div>
+
+              {/* Carte d'actions rapides givrée */}
+              <div className="rounded-3xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-xl sm:p-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-soft">
+                  Accès rapide
+                </p>
+                <div className="mt-4 flex flex-col gap-3">
+                  <Link
+                    href="/rendez-vous"
+                    className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-teal px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(106,163,255,0.55)] transition-all hover:-translate-y-0.5 hover:bg-teal-soft hover:text-ink"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    Prendre rendez-vous
+                  </Link>
+                  <a
+                    href={`https://wa.me/${CLINIC.phoneRaw}?text=${encodeURIComponent(
+                      "Bonjour Azur Dentaire, je souhaite prendre rendez-vous."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 text-[14px] font-medium text-white transition-colors hover:bg-white/20"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp direct
+                  </a>
+                  <a
+                    href="https://maps.google.com/?q=Haie+Vive+Cotonou"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-6 text-[13.5px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <Navigation className="h-4 w-4" />
+                    Voir l&apos;itinéraire
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
