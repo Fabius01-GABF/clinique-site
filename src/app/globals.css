@@ -342,6 +342,27 @@ details.faq-item summary::-webkit-details-marker {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
 
+/* Tampon circulaire rotatif CTA (inspiration SmileLab) */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Fond studio bleu glacial pour la scène hero 3D (inspiration Dentiva) */
+.hero-glacial-stage {
+  background:
+    radial-gradient(62% 55% at 50% 44%, rgba(255, 255, 255, 0.72) 0%, rgba(234, 245, 248, 0.35) 55%, transparent 80%),
+    linear-gradient(155deg, #d8ecf1 0%, #e4f2f6 48%, #d2e9ef 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -351,7 +372,8 @@ details.faq-item summary::-webkit-details-marker {
   .urgent-rim,
   .clinic-marquee,
   .ambient-gradient,
-  .ambient-orb {
+  .ambient-orb,
+  .spin-slow {
     animation: none !important;
   }
   .link-underline {
