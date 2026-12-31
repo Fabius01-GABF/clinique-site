@@ -40,6 +40,8 @@ import { SpecialtiesInteractive } from "@/components/SpecialtiesInteractive";
 import { Dental3DShowcase } from "@/components/Dental3DShowcase";
 import { CinematicReel } from "@/components/CinematicReel";
 import { ImplantArchDiagram } from "@/components/ImplantArchDiagram";
+import { BeforeAfterShowcase } from "@/components/BeforeAfterShowcase";
+import { FearListSection } from "@/components/FearListSection";
 
 const SCOPE_PILLS = [
   "Bilan complet",
@@ -109,274 +111,217 @@ export function ClinicPage() {
 
       <main id="contenu-principal" className="pt-[74px]">
         {/* ══════════════════════════════════════════════
-            BARRE UTILITAIRE SUPÉRIEURE (unitedcarriers.com)
+            HERO ÉDITORIAL PLEIN FOND SOURIRE (DENTAX × SMILÉA)
            ══════════════════════════════════════════════ */}
-        <div className="border-b border-ink/[0.08] bg-ink text-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-hidden px-5 py-2 font-mono text-[10.5px] uppercase tracking-[0.14em] sm:px-8">
-            <div className="flex min-w-0 items-center gap-3 overflow-hidden">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-soft pulse-teal" />
-              <span className="truncate text-white/85">
-                {CLINIC.hoursWeek} · {CLINIC.hoursSat} · Urgences 7j/7 sur appel
-              </span>
-            </div>
-            <div className="hidden shrink-0 items-center gap-4 text-white/75 md:flex">
-              <span>{CLINIC.city}</span>
-              <span className="text-white/30">|</span>
-              <a
-                href={`tel:+${CLINIC.phoneRaw}`}
-                className="text-teal-soft hover:text-white"
-              >
-                {CLINIC.phone}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* ══════════════════════════════════════════════
-            HERO 3D SCÈNE GLACIALE (Dentiva × PedioDent × SmileLab)
-           ══════════════════════════════════════════════ */}
-        <section className="relative overflow-x-clip border-b border-ink/[0.08] bg-canvas px-4 pt-5 pb-10 sm:px-8 sm:pt-7 sm:pb-16">
+        <section className="relative overflow-x-clip border-b border-ink/[0.08] bg-canvas px-4 pt-4 pb-10 sm:px-8 sm:pt-6 sm:pb-14">
           <div className="relative mx-auto max-w-6xl">
-            <div className="hero-glacial-stage relative overflow-hidden rounded-[2rem] border border-teal/15 px-5 pt-6 pb-8 shadow-[0_32px_70px_-34px_rgba(21,96,212,0.38)] sm:rounded-[2.5rem] sm:px-10 sm:pt-8 sm:pb-10 lg:min-h-[600px]">
-              {/* Formes géométriques platine translucides flottantes (DENTAX) */}
-              <div
-                aria-hidden="true"
-                className="dentax-shape pointer-events-none absolute -top-10 -left-10 hidden h-44 w-44 rounded-[2.2rem] lg:block"
-              />
-              <div
-                aria-hidden="true"
-                className="dentax-shape pointer-events-none absolute right-10 bottom-20 hidden h-28 w-28 rotate-12 rounded-[1.8rem] opacity-70 lg:block"
+            <div className="relative overflow-hidden rounded-[2rem] border border-teal/15 bg-[#eef2f8] shadow-[0_32px_70px_-34px_rgba(21,96,212,0.3)] sm:rounded-[2.5rem] lg:min-h-[580px]">
+              {/* Photographie de fond : sourire éclatant */}
+              <Image
+                src="/images/hero-smile-bg.jpg"
+                alt="Patiente affichant un sourire naturel et lumineux — Azur Dentaire"
+                fill
+                priority
+                sizes="(max-width: 1200px) 100vw, 1152px"
+                className="object-cover object-[78%_20%] sm:object-[74%_18%]"
               />
 
-              {/* Halo lumineux discret derrière l'implant 3D */}
+              {/* Voile dégradé platine-blanc à gauche pour un contraste texte impeccable */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 opacity-80"
+                className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(45% 60% at 50% 48%, rgba(255,255,255,0.92) 0%, rgba(234,245,248,0) 75%)",
+                    "linear-gradient(95deg, rgba(244,247,252,0.96) 0%, rgba(244,247,252,0.88) 42%, rgba(244,247,252,0.18) 68%, rgba(21,96,212,0.06) 100%)",
                 }}
               />
 
-              {/* Ligne supérieure : statut + métriques d'angle (Dentiva) */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-canvas/85 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
-                  <span className="h-2 w-2 rounded-full bg-teal pulse-teal" />
-                  Ouvert aujourd&apos;hui · Prochain créneau 14:00
-                </span>
-
-                <div className="hidden items-center gap-5 sm:flex">
-                  <div className="text-right">
-                    <p className="text-lg font-bold leading-none tracking-tight text-ink">
-                      12+ ans
-                    </p>
-                    <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
-                      D&apos;expérience
-                    </p>
-                  </div>
-                  <span className="h-7 w-px bg-ink/10" aria-hidden="true" />
-                  <div className="text-right">
-                    <p className="text-lg font-bold leading-none tracking-tight text-teal-dark">
-                      98%
-                    </p>
-                    <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
-                      Satisfaction
-                    </p>
-                  </div>
+              {/* Contenu épuré */}
+              <div className="relative z-10 flex min-h-[480px] flex-col justify-between p-6 sm:p-10 lg:min-h-[580px] lg:p-12">
+                {/* Haut : simple statut discret */}
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-teal/15 bg-canvas/85 px-3.5 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink backdrop-blur-md">
+                    <span className="h-2 w-2 rounded-full bg-teal pulse-teal" />
+                    Ouvert · Créneaux du jour
+                  </span>
                 </div>
-              </div>
 
-              {/* Titre split géant (PedioDent × Dentiva) + Visuel 3D central */}
-              <div className="relative z-10 mt-6 flex flex-col items-center lg:mt-4">
-                <motion.h1
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="text-center text-[clamp(2.35rem,7.2vw,5.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.045em] text-ink"
-                >
-                  <span className="block lg:hidden">
-                    Soins{" "}
-                    <span className="font-serif-editorial font-normal lowercase text-teal">
-                      doux
-                    </span>{" "}
-                    &amp; sourire
-                  </span>
-                  <span className="hidden lg:flex lg:items-center lg:justify-between lg:gap-10 lg:w-full">
-                    <span>Soins</span>
-                    <span className="font-serif-editorial font-normal lowercase text-teal">
-                      &amp; sourire
+                {/* Centre-gauche : titre net + accroche courte + CTA */}
+                <div className="my-10 max-w-xl">
+                  <motion.h1
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="text-[clamp(2.45rem,5.4vw,4.5rem)] font-bold leading-[1.0] tracking-[-0.045em] text-ink"
+                  >
+                    Des soins doux.
+                    <br />
+                    Un sourire{" "}
+                    <span className="font-serif-editorial font-normal text-teal">
+                      éclatant.
                     </span>
-                  </span>
-                </motion.h1>
+                  </motion.h1>
 
-                {/* Scène centrale implant 3D */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.08 }}
-                  className="relative mx-auto -mt-2 aspect-[4/3] w-full max-w-[340px] sm:max-w-[420px] lg:-mt-20 lg:max-w-[480px]"
-                >
-                  <Image
-                    src="/images/hero-implant-3d.jpg"
-                    alt="Implant dentaire 3D en titane et couronne céramique translucide — Azur Dentaire"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 480px"
-                    className="object-contain mix-blend-multiply drop-shadow-[0_24px_38px_rgba(21,96,212,0.18)]"
-                  />
-                </motion.div>
+                  <motion.p
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.08 }}
+                    className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft"
+                  >
+                    Prévention, esthétique, orthodontie et implantologie 3D dans
+                    un cadre calme, avec devis clair avant chaque geste.
+                  </motion.p>
 
-                {/* Sous-titre compact mobile/tablette */}
-                <p className="mt-1 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-teal-dark sm:text-[11px]">
-                  Prévention · Implantologie 3D · Orthodontie · Urgences 7j/7
-                </p>
-              </div>
-
-              {/* Filigrane géant "AZUR" en bas du cadre (Dentiva) */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 -bottom-4 z-0 select-none text-center text-[clamp(5rem,18vw,14rem)] font-bold uppercase leading-none tracking-[-0.06em] text-white/55"
-              >
-                AZUR
-              </div>
-
-              {/* Rangée inférieure : Tagline + CTA + Badge patients à gauche / Doctor Slider à droite */}
-              <div className="relative z-20 mt-7 flex flex-col justify-between gap-6 lg:mt-4 lg:flex-row lg:items-end">
-                {/* Bloc gauche */}
-                <div className="max-w-sm">
-                  <p className="text-[14.5px] leading-relaxed text-ink-soft sm:text-[15px]">
-                    Un cabinet calme et transparent à Cotonou : des gestes doux,
-                    des explications claires et un devis présenté avant chaque
-                    soin.
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.14 }}
+                    className="mt-7 flex flex-wrap items-center gap-3"
+                  >
                     <a
                       href="#rendez-vous"
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(15,20,28,0.5)] transition-all hover:-translate-y-0.5 hover:bg-teal-dark"
+                      className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-ink px-7 text-[14.5px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(15,20,28,0.5)] transition-all hover:-translate-y-0.5 hover:bg-teal"
                     >
                       Prendre rendez-vous
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
-
-                    {/* Pastille patients inspirée de SmileLab */}
-                    <div className="inline-flex items-center gap-2 rounded-full border border-teal/15 bg-canvas/90 py-1 pr-3.5 pl-1.5 backdrop-blur-sm">
-                      <div className="flex -space-x-2" aria-hidden="true">
-                        {DOCTORS.map((d) => (
-                          <span
-                            key={d.id}
-                            className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br ${d.accent} font-mono text-[9px] font-bold text-white`}
-                          >
-                            {d.initials}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="font-mono text-[11px] font-semibold text-ink">
-                        +4,8k
-                      </span>
-                    </div>
-                  </div>
+                    <Link
+                      href="/soins"
+                      className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-ink/15 bg-canvas/90 px-6 text-[14.5px] font-medium text-ink backdrop-blur-sm transition-colors hover:border-teal hover:text-teal-dark"
+                    >
+                      Voir les soins
+                    </Link>
+                  </motion.div>
                 </div>
 
-                {/* Carte interactive praticiens façon PedioDent (< 01 — 03 >) */}
-                <div className="w-full max-w-[330px] self-start rounded-2xl border border-teal/15 bg-canvas/92 p-4 shadow-[0_18px_40px_-24px_rgba(15,20,28,0.32)] backdrop-blur-md lg:self-auto">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold text-ink">
-                      <button
-                        type="button"
-                        onClick={prevDoc}
-                        aria-label="Praticien précédent"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 bg-ice/70 text-ink transition-colors hover:border-teal hover:text-teal-dark"
-                      >
-                        <ChevronLeft className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="tabular-nums">
-                        0{activeDocIdx + 1}
-                      </span>
-                      <span className="h-px w-8 bg-ink/20" aria-hidden="true" />
-                      <span className="tabular-nums text-muted">
-                        0{DOCTORS.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={nextDoc}
-                        aria-label="Praticien suivant"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 bg-ice/70 text-ink transition-colors hover:border-teal hover:text-teal-dark"
-                      >
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </button>
+                {/* Bas : 3 KPI minimalistes à gauche + Doctor Slider compact à droite */}
+                <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+                  <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-ink/10 pt-4 lg:border-t-0 lg:pt-0">
+                    <div>
+                      <p className="text-xl font-bold leading-none tracking-tight text-ink">
+                        4.9<span className="text-teal">★</span>
+                      </p>
+                      <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
+                        Avis patients
+                      </p>
                     </div>
-                    <Link
-                      href="/equipe"
-                      className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-dark hover:underline"
-                    >
-                      L&apos;équipe
-                    </Link>
+                    <span className="h-7 w-px bg-ink/10" aria-hidden="true" />
+                    <div>
+                      <p className="text-xl font-bold leading-none tracking-tight text-ink">
+                        4 800+
+                      </p>
+                      <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
+                        Sourires suivis
+                      </p>
+                    </div>
+                    <span className="h-7 w-px bg-ink/10" aria-hidden="true" />
+                    <div>
+                      <p className="text-xl font-bold leading-none tracking-tight text-teal-dark">
+                        12+ ans
+                      </p>
+                      <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
+                        D&apos;expérience
+                      </p>
+                    </div>
                   </div>
 
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeDoc.id}
-                      initial={{ opacity: 0, x: 8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -8 }}
-                      transition={{ duration: 0.22 }}
-                      className="mt-3.5 flex items-center gap-3.5"
-                    >
-                      <div
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${activeDoc.accent} text-sm font-bold text-white shadow-sm`}
+                  {/* Carte praticiens façon PedioDent (< 01 — 03 >) */}
+                  <div className="w-full max-w-[300px] rounded-2xl border border-white/60 bg-canvas/85 p-3.5 shadow-[0_18px_40px_-24px_rgba(15,20,28,0.28)] backdrop-blur-xl">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-mono text-[10px] font-semibold text-ink">
+                        <button
+                          type="button"
+                          onClick={prevDoc}
+                          aria-label="Praticien précédent"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-ink/10 bg-canvas text-ink transition-colors hover:border-teal hover:text-teal"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="tabular-nums">
+                          0{activeDocIdx + 1}
+                        </span>
+                        <span
+                          className="h-px w-6 bg-ink/20"
+                          aria-hidden="true"
+                        />
+                        <span className="tabular-nums text-muted">
+                          0{DOCTORS.length}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={nextDoc}
+                          aria-label="Praticien suivant"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-ink/10 bg-canvas text-ink transition-colors hover:border-teal hover:text-teal"
+                        >
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <Link
+                        href="/equipe"
+                        className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-dark hover:underline"
                       >
-                        {activeDoc.initials}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="truncate text-[14.5px] font-bold text-ink">
-                          {activeDoc.name}
-                        </p>
-                        <p className="truncate text-[11.5px] font-medium text-teal-dark">
-                          {activeDoc.role}
-                        </p>
-                        <p className="mt-0.5 truncate font-mono text-[10px] text-muted">
-                          {activeDoc.experience}
-                        </p>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                        Équipe
+                      </Link>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeDoc.id}
+                        initial={{ opacity: 0, x: 8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -8 }}
+                        transition={{ duration: 0.2 }}
+                        className="mt-3 flex items-center gap-3"
+                      >
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${activeDoc.accent} text-xs font-bold text-white`}
+                        >
+                          {activeDoc.initials}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-[13.5px] font-bold text-ink">
+                            {activeDoc.name}
+                          </p>
+                          <p className="truncate text-[11px] font-medium text-teal-dark">
+                            {activeDoc.role}
+                          </p>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
             </div>
-
-            {/* Tampon circulaire rotatif CTA chevauchant le bord inférieur (SmileLab) */}
-            <a
-              href="#rendez-vous"
-              aria-label="Prendre rendez-vous en ligne"
-              className="group absolute -bottom-7 left-1/2 z-30 hidden h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-canvas bg-teal text-white shadow-[0_14px_30px_-10px_rgba(21,96,212,0.65)] transition-transform hover:scale-105 md:flex"
-            >
-              <svg
-                viewBox="0 0 100 100"
-                className="spin-slow absolute inset-0 h-full w-full"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path
-                    id="stamp-circle"
-                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                  />
-                </defs>
-                <text
-                  fill="currentColor"
-                  fontSize="9.2"
-                  fontWeight="600"
-                  letterSpacing="2.1"
-                >
-                  <textPath href="#stamp-circle">
-                    PRENDRE RENDEZ-VOUS · AZUR ·
-                  </textPath>
-                </text>
-              </svg>
-              <ArrowUpRight className="relative z-10 h-6 w-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
           </div>
         </section>
+
+        {/* Ruban incliné électrique façon SMILÉA (cobalt DENTAX) */}
+        <div
+          aria-hidden="true"
+          className="relative z-20 -mt-3 overflow-hidden bg-teal py-3 text-white shadow-[0_14px_30px_-14px_rgba(21,96,212,0.55)] -rotate-[0.8deg]"
+        >
+          <div className="clinic-marquee flex w-max items-center gap-8 whitespace-nowrap font-mono text-[12px] font-semibold uppercase tracking-[0.2em]">
+            {[
+              "Prévention",
+              "Éclaircissement",
+              "Implantologie 3D",
+              "Aligneurs transparents",
+              "Soins enfants",
+              "Urgences 7j/7",
+              "Prévention",
+              "Éclaircissement",
+              "Implantologie 3D",
+              "Aligneurs transparents",
+              "Soins enfants",
+              "Urgences 7j/7",
+            ].map((item, idx) => (
+              <span key={`${item}-${idx}`} className="inline-flex items-center gap-8">
+                <span>{item}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* ══════════════════════════════════════════════
             BANDEAU KPI HAIRLINE (unitedcarriers.com)
@@ -692,6 +637,11 @@ export function ClinicPage() {
         </section>
 
         {/* ══════════════════════════════════════════════
+            AVANT / APRÈS INTERACTIF (SMILÉA × DENTAX)
+           ══════════════════════════════════════════════ */}
+        <BeforeAfterShowcase />
+
+        {/* ══════════════════════════════════════════════
             SCHÉMA 3D INTERACTIF IMPLANTOLOGIE (Dr Bocharov)
            ══════════════════════════════════════════════ */}
         <ImplantArchDiagram />
@@ -849,6 +799,11 @@ export function ClinicPage() {
             </div>
           </div>
         </section>
+
+        {/* ══════════════════════════════════════════════
+            RASSURANCE / FEAR LIST (SMILÉA)
+           ══════════════════════════════════════════════ */}
+        <FearListSection />
 
         {/* ══════════════════════════════════════════════
             04 — FAQ (dot indicator unitedcarriers.com) + CARTE STICKY (designjoy.co)

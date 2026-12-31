@@ -70,13 +70,8 @@ export function ClinicHeader() {
                 />
               </svg>
             </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-[15.5px] font-semibold tracking-tight text-ink">
-                {CLINIC.name}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                {CLINIC.city}
-              </span>
+            <span className="text-[16px] font-bold tracking-tight text-ink">
+              {CLINIC.name}
             </span>
           </Link>
 
