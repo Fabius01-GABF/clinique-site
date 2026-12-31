@@ -29,7 +29,7 @@ export default function UrgencePage() {
   return (
     <>
       <ClinicHeader />
-      <main id="contenu-principal" className="min-h-screen bg-canvas pt-28 pb-24">
+      <main id="contenu-principal" className="min-h-screen bg-transparent pt-28 pb-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="rounded-[2rem] border border-urgent/25 bg-urgent-bg p-7 sm:p-10">
             <span className="inline-flex items-center gap-2 rounded-full bg-urgent px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white">

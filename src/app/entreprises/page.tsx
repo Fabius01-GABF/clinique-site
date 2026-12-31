@@ -29,7 +29,7 @@ export default function EntreprisesPage() {
   return (
     <>
       <ClinicHeader />
-      <main id="contenu-principal" className="min-h-screen bg-canvas pt-28 pb-24">
+      <main id="contenu-principal" className="min-h-screen bg-transparent pt-28 pb-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">

@@ -114,7 +114,7 @@ export function ClinicPage() {
         {/* ══════════════════════════════════════════════
             HERO ÉDITORIAL PLEIN FOND SOURIRE (DENTAX × SMILÉA)
            ══════════════════════════════════════════════ */}
-        <section className="relative overflow-x-clip border-b border-ink/[0.08] bg-canvas px-4 pt-4 pb-10 sm:px-8 sm:pt-6 sm:pb-14">
+        <section className="relative overflow-x-clip border-b border-ink/[0.08] bg-transparent px-4 pt-4 pb-10 sm:px-8 sm:pt-6 sm:pb-14">
           <div className="relative mx-auto max-w-6xl">
             <div className="relative overflow-hidden rounded-[2rem] border border-teal/15 bg-[#eef2f8] shadow-[0_32px_70px_-34px_rgba(21,96,212,0.3)] sm:rounded-[2.5rem] lg:min-h-[580px]">
               {/* Photographie de fond : sourire éclatant */}

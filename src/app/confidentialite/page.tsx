@@ -33,7 +33,7 @@ export default function ConfidentialitePage() {
   return (
     <>
       <ClinicHeader />
-      <main id="contenu-principal" className="min-h-screen bg-canvas pt-28 pb-24">
+      <main id="contenu-principal" className="min-h-screen bg-transparent pt-28 pb-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-teal-tint px-3.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-teal-dark">
             <ShieldCheck className="h-3.5 w-3.5" />

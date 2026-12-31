@@ -24,7 +24,7 @@ export default function SoinsPage() {
   return (
     <>
       <ClinicHeader />
-      <main id="contenu-principal" className="min-h-screen bg-canvas pt-28 pb-20">
+      <main id="contenu-principal" className="min-h-screen bg-transparent pt-28 pb-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">
