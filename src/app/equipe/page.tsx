@@ -85,21 +85,21 @@ export default function EquipePage() {
             ))}
           </div>
 
-          {/* Ambiance photo */}
+          {/* Portrait de groupe + laboratoire */}
           <div className="mt-16 grid gap-5 md:grid-cols-2">
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice">
               <Image
-                src="/images/espace-attente.jpg"
-                alt="Espace d'attente lumineux d'Azur Dentaire"
+                src="/images/equipe-medecins.jpg"
+                alt="Équipe de praticiens Azur Dentaire"
                 fill
                 sizes="(max-width: 768px) 95vw, 560px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice">
               <Image
-                src="/images/soin-consultation.jpg"
-                alt="Consultation chaleureuse avec une praticienne"
+                src="/images/sterilisation-lab.jpg"
+                alt="Salle de stérilisation et autoclave Classe B"
                 fill
                 sizes="(max-width: 768px) 95vw, 560px"
                 className="object-cover"

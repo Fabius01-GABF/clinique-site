@@ -36,6 +36,8 @@ import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { AppointmentBooking } from "@/components/AppointmentBooking";
 import { CareManifesto } from "@/components/CareManifesto";
 import { SpecialtiesInteractive } from "@/components/SpecialtiesInteractive";
+import { Dental3DShowcase } from "@/components/Dental3DShowcase";
+import { CinematicReel } from "@/components/CinematicReel";
 
 export function ClinicPage() {
   const [specFilter, setSpecFilter] = useState<SpecialtyCategory>("all");
@@ -252,6 +254,16 @@ export function ClinicPage() {
         <CareManifesto />
 
         {/* ══════════════════════════════════════════════
+            SCÈNE 3D WEBGL INTERACTIVE (Three.js)
+           ══════════════════════════════════════════════ */}
+        <Dental3DShowcase />
+
+        {/* ══════════════════════════════════════════════
+            REEL CINÉMATOGRAPHIQUE PLEIN CADRE
+           ══════════════════════════════════════════════ */}
+        <CinematicReel />
+
+        {/* ══════════════════════════════════════════════
             01 — SPÉCIALITÉS & SOINS (Index curseur interactif)
            ══════════════════════════════════════════════ */}
         <section
@@ -447,6 +459,23 @@ export function ClinicPage() {
                 Des praticiens à l&apos;écoute,{" "}
                 <span className="text-teal-gradient">jamais pressés.</span>
               </h2>
+            </div>
+
+            <div className="relative mb-10 aspect-[16/7] w-full overflow-hidden rounded-3xl border border-ink/[0.08] bg-ice shadow-[0_18px_46px_-28px_rgba(14,124,134,0.22)]">
+              <Image
+                src="/images/equipe-medecins.jpg"
+                alt="Portrait de l'équipe médicale Azur Dentaire"
+                fill
+                sizes="(max-width: 1200px) 95vw, 1152px"
+                className="object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+              />
+              <p className="absolute right-5 bottom-4 left-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/90">
+                Photo d&apos;illustration · Une équipe complémentaire &amp; bienveillante
+              </p>
             </div>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
