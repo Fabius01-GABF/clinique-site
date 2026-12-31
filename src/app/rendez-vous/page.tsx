@@ -21,7 +21,7 @@ export default function RendezVousPage() {
             </p>
             <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
               Prenez rendez-vous{" "}
-              <span className="text-teal-gradient">en 1 minute.</span>
+              <span className="font-serif-editorial text-[1.14em] font-normal text-teal">en 1 minute.</span>
             </h1>
             <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
               Sélectionnez votre motif, un praticien et le créneau qui vous

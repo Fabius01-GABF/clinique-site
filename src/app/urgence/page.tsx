@@ -39,7 +39,7 @@ export default function UrgencePage() {
 
             <h1 className="mt-4 text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.04em] text-ink">
               Douleur soudaine ou{" "}
-              <span className="text-urgent">dent cassée ?</span>
+              <span className="font-serif-editorial text-[1.14em] font-normal text-urgent">dent cassée ?</span>
             </h1>
 
             <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-ink-soft">

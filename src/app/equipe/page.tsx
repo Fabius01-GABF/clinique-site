@@ -47,7 +47,7 @@ export default function EquipePage() {
             </p>
             <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
               Une équipe humaine,{" "}
-              <span className="text-teal-gradient">exigeante et douce.</span>
+              <span className="font-serif-editorial text-[1.14em] font-normal text-teal">exigeante et douce.</span>
             </h1>
             <ScrubRevealText
               text="Nous combinons expertise clinique moderne et écoute réelle pour transformer chaque visite chez le dentiste en moment serein."

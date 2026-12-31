@@ -46,7 +46,7 @@ export default function ContactPage() {
             </p>
             <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
               Nous sommes là{" "}
-              <span className="text-teal-gradient">pour vous répondre.</span>
+              <span className="font-serif-editorial text-[1.14em] font-normal text-teal">pour vous répondre.</span>
             </h1>
             <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
               Une question avant votre visite ou une douleur urgente ? Contactez

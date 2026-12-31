@@ -32,7 +32,7 @@ export default function SoinsPage() {
             </p>
             <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
               Des traitements clairs,{" "}
-              <span className="text-teal-gradient">sans surprise.</span>
+              <span className="font-serif-editorial text-[1.14em] font-normal text-teal">sans surprise.</span>
             </h1>
             <ScrubRevealText
               text="Chaque soin est expliqué étape par étape avant de commencer, avec un devis transparent et des techniques pensées pour votre confort."
