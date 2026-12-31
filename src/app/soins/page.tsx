@@ -3,6 +3,7 @@ import { ArrowRight, Calendar, Check, Clock, ShieldCheck } from "lucide-react";
 import { SPECIALTIES } from "@/lib/clinic-data";
 import { ClinicHeader } from "@/components/ClinicHeader";
 import { ClinicFooter } from "@/components/ClinicFooter";
+import { ScrubRevealText } from "@/components/ScrubRevealText";
 
 export const metadata = {
   title: "Nos soins & tarifs | Azur Dentaire",
@@ -33,10 +34,11 @@ export default function SoinsPage() {
               Des traitements clairs,{" "}
               <span className="text-teal-gradient">sans surprise.</span>
             </h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-              Chaque soin est expliqué étape par étape avant de commencer, avec
-              un devis transparent et des techniques pensées pour votre confort.
-            </p>
+            <ScrubRevealText
+              text="Chaque soin est expliqué étape par étape avant de commencer, avec un devis transparent et des techniques pensées pour votre confort."
+              accentWords={["expliqué", "transparent", "confort"]}
+              className="mt-5 text-[18px] font-medium leading-[1.45] sm:text-[21px]"
+            />
           </div>
 
           <div className="mt-12 space-y-6">

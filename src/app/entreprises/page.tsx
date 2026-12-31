@@ -10,6 +10,7 @@ import {
 import { CLINIC } from "@/lib/clinic-data";
 import { ClinicHeader } from "@/components/ClinicHeader";
 import { ClinicFooter } from "@/components/ClinicFooter";
+import { ScrubRevealText } from "@/components/ScrubRevealText";
 
 export const metadata = {
   title: "Offre entreprises & bilans collectifs | Azur Dentaire",
@@ -40,11 +41,11 @@ export default function EntreprisesPage() {
                 vos équipes.
               </span>
             </h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-              Nous accompagnons les entreprises de Cotonou et Abomey-Calavi dans
-              la prévention dentaire de leurs collaborateurs, avec des bilans
-              collectifs et des séances de sensibilisation.
-            </p>
+            <ScrubRevealText
+              text="Nous accompagnons les entreprises de Cotonou et Abomey-Calavi dans la prévention dentaire avec des bilans collectifs confidentiels."
+              accentWords={["prévention", "confidentiels"]}
+              className="mt-5 text-[18px] font-medium leading-[1.45] sm:text-[21px]"
+            />
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">

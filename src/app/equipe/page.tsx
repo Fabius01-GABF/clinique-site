@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { DOCTORS } from "@/lib/clinic-data";
 import { ClinicHeader } from "@/components/ClinicHeader";
 import { ClinicFooter } from "@/components/ClinicFooter";
+import { ScrubRevealText } from "@/components/ScrubRevealText";
 
 export const metadata = {
   title: "Notre équipe & hygiène | Azur Dentaire",
@@ -48,10 +49,11 @@ export default function EquipePage() {
               Une équipe humaine,{" "}
               <span className="text-teal-gradient">exigeante et douce.</span>
             </h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-              Nous combinons expertise clinique moderne et écoute réelle pour
-              transformer chaque visite chez le dentiste en moment serein.
-            </p>
+            <ScrubRevealText
+              text="Nous combinons expertise clinique moderne et écoute réelle pour transformer chaque visite chez le dentiste en moment serein."
+              accentWords={["expertise", "écoute", "serein"]}
+              className="mt-5 text-[18px] font-medium leading-[1.45] sm:text-[21px]"
+            />
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">

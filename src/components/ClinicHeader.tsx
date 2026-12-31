@@ -45,10 +45,10 @@ export function ClinicHeader() {
         }}
       />
 
-      {/* Pilule flottante effet verre transparent givré (optimisée mobile 60fps) */}
+      {/* Pilule flottante effet verre blanc-bleu légèrement inclinée vers la droite */}
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
         <div
-          className={`pointer-events-auto mx-auto flex max-w-5xl items-center justify-center rounded-full border px-4 py-2 backdrop-blur-md transition-all duration-300 md:justify-between md:px-5 ${
+          className={`pointer-events-auto mx-auto flex max-w-[260px] rotate-[1.1deg] items-center justify-center rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-all duration-300 md:max-w-5xl md:rotate-[0.65deg] md:justify-between md:px-5 md:py-2 ${
             scrolled
               ? "border-teal/20 shadow-[0_14px_40px_-14px_rgba(21,96,212,0.24),inset_0_1px_1px_rgba(255,255,255,0.92)]"
               : "border-teal/15 shadow-[0_10px_32px_-14px_rgba(21,96,212,0.16),inset_0_1px_1px_rgba(255,255,255,0.88)]"
@@ -62,17 +62,17 @@ export function ClinicHeader() {
           {/* Logo + texte pur : centré sur mobile, aligné à gauche sur desktop */}
           <Link
             href="/"
-            className="inline-flex min-h-[38px] items-center justify-center gap-2.5 text-[15px] font-bold tracking-[0.04em] text-ink transition-opacity hover:opacity-85 md:text-[15.5px]"
+            className="inline-flex min-h-[34px] items-center justify-center gap-2 text-[13.5px] font-bold tracking-[0.04em] text-ink transition-opacity hover:opacity-85 md:min-h-[38px] md:gap-2.5 md:text-[15.5px]"
           >
             <span
               id="header-brand-mark"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal text-white shadow-[0_6px_16px_-6px_rgba(21,96,212,0.75)]"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal text-white shadow-[0_6px_16px_-6px_rgba(21,96,212,0.75)] md:h-8 md:w-8 md:rounded-xl"
             >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
-                className="h-4 w-4"
+                className="h-3.5 w-3.5 md:h-4 md:w-4"
               >
                 <path
                   d="M7.5 4.5C4.8 4.5 3.5 6.8 3.5 9.6c0 3.3 1.4 5.9 2.2 9.1.5 1.9 2.3 2.1 3 .2l1.6-4.1c.5-1.2 1.8-1.2 2.3 0l1.6 4.1c.7 1.9 2.5 1.7 3-.2.8-3.2 2.2-5.8 2.2-9.1 0-2.8-1.3-5.1-4-5.1-1.7 0-2.8.8-3.9 1.6-1.1-.8-2.2-1.6-4-1.6Z"

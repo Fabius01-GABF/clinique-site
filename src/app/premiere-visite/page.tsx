@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ClinicHeader } from "@/components/ClinicHeader";
 import { ClinicFooter } from "@/components/ClinicFooter";
+import { ScrubRevealText } from "@/components/ScrubRevealText";
 
 export const metadata = {
   title: "Première visite | Azur Dentaire",
@@ -65,11 +66,11 @@ export default function PremiereVisitePage() {
                 à votre rythme.
               </span>
             </h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-              Votre premier rendez-vous dure 30 à 45 minutes. Son unique
-              objectif : faire le point en douceur et vous rassurer avant
-              d&apos;envisager le moindre soin.
-            </p>
+            <ScrubRevealText
+              text="Votre premier rendez-vous dure 30 à 45 minutes. Son unique objectif : faire le point en douceur et vous rassurer avant tout soin."
+              accentWords={["douceur", "rassurer"]}
+              className="mt-5 text-[18px] font-medium leading-[1.45] sm:text-[21px]"
+            />
           </div>
 
           {/* 4 étapes numérotées style DENTAX */}
