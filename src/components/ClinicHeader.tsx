@@ -45,21 +45,36 @@ export function ClinicHeader() {
         }}
       />
 
-      {/* Pilule flottante centrée inspirée de GABF.GRAPHIKA — zéro menu hamburger */}
+      {/* Pilule flottante effet verre transparent givré */}
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
         <div
-          className={`pointer-events-auto mx-auto flex max-w-5xl items-center justify-center rounded-full border px-5 py-2.5 backdrop-blur-xl transition-all duration-300 md:justify-between md:px-6 ${
+          className={`pointer-events-auto mx-auto flex max-w-5xl items-center justify-center rounded-full border px-4 py-2 backdrop-blur-2xl transition-all duration-300 md:justify-between md:px-5 ${
             scrolled
-              ? "border-ink/10 bg-canvas/92 shadow-[0_14px_38px_-16px_rgba(15,20,28,0.22)]"
-              : "border-white/80 bg-canvas/82 shadow-[0_10px_30px_-14px_rgba(15,20,28,0.14)]"
+              ? "border-white/70 bg-white/55 shadow-[0_14px_40px_-14px_rgba(21,96,212,0.24),inset_0_1px_1px_rgba(255,255,255,0.92)]"
+              : "border-white/60 bg-white/40 shadow-[0_10px_32px_-14px_rgba(15,20,28,0.16),inset_0_1px_1px_rgba(255,255,255,0.88)]"
           }`}
         >
-          {/* Logo texte pur : centré sur mobile, aligné à gauche sur desktop */}
+          {/* Logo + texte pur : centré sur mobile, aligné à gauche sur desktop */}
           <Link
             href="/"
-            className="inline-flex min-h-[38px] items-center justify-center text-[15px] font-bold tracking-[0.04em] text-ink transition-opacity hover:opacity-80 md:text-[15.5px]"
+            className="inline-flex min-h-[38px] items-center justify-center gap-2.5 text-[15px] font-bold tracking-[0.04em] text-ink transition-opacity hover:opacity-85 md:text-[15.5px]"
           >
-            AZUR<span className="text-teal">.</span>DENTAIRE
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal text-white shadow-[0_6px_16px_-6px_rgba(21,96,212,0.75)]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M7.5 4.5C4.8 4.5 3.5 6.8 3.5 9.6c0 3.3 1.4 5.9 2.2 9.1.5 1.9 2.3 2.1 3 .2l1.6-4.1c.5-1.2 1.8-1.2 2.3 0l1.6 4.1c.7 1.9 2.5 1.7 3-.2.8-3.2 2.2-5.8 2.2-9.1 0-2.8-1.3-5.1-4-5.1-1.7 0-2.8.8-3.9 1.6-1.1-.8-2.2-1.6-4-1.6Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span>
+              AZUR<span className="text-teal">.</span>DENTAIRE
+            </span>
           </Link>
 
           {/* Navigation desktop */}

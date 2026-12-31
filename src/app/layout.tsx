@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "framer-motion";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { FloatingMorphDock } from "@/components/FloatingMorphDock";
+import { RipplePreloader } from "@/components/RipplePreloader";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -39,6 +40,7 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         <MotionConfig reducedMotion="user">
+          <RipplePreloader />
           {children}
           <FloatingMorphDock />
         </MotionConfig>
