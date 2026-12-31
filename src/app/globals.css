@@ -128,10 +128,19 @@ body {
 /* Anneaux radar concentriques subtils (unitedcarriers.com CTA final) */
 .radar-rings {
   background-image:
-    radial-gradient(circle at 50% 50%, transparent 18%, rgba(255, 255, 255, 0.08) 18.2%, transparent 18.5%),
-    radial-gradient(circle at 50% 50%, transparent 32%, rgba(255, 255, 255, 0.07) 32.2%, transparent 32.5%),
-    radial-gradient(circle at 50% 50%, transparent 48%, rgba(255, 255, 255, 0.06) 48.2%, transparent 48.5%),
-    radial-gradient(circle at 50% 50%, transparent 66%, rgba(255, 255, 255, 0.04) 66.2%, transparent 66.5%);
+    radial-gradient(circle at 50% 50%, transparent 18%, rgba(255, 255, 255, 0.08) 18.3%, transparent 18.7%),
+    radial-gradient(circle at 50% 50%, transparent 34%, rgba(255, 255, 255, 0.07) 34.3%, transparent 34.7%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(255, 255, 255, 0.05) 52.3%, transparent 52.7%),
+    radial-gradient(circle at 50% 50%, transparent 72%, rgba(255, 255, 255, 0.04) 72.3%, transparent 72.7%);
+}
+
+@media (max-width: 640px) {
+  .radar-rings {
+    background-image:
+      radial-gradient(circle at 50% 42%, transparent 22%, rgba(255, 255, 255, 0.09) 22.4%, transparent 22.9%),
+      radial-gradient(circle at 50% 42%, transparent 40%, rgba(255, 255, 255, 0.07) 40.4%, transparent 40.9%),
+      radial-gradient(circle at 50% 42%, transparent 60%, rgba(255, 255, 255, 0.05) 60.4%, transparent 60.9%);
+  }
 }
 
 /* Dégradé éditorial sarcelle doux (Atelier de dégradés) */

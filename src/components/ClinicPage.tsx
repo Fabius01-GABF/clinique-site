@@ -787,26 +787,43 @@ export function ClinicPage() {
         </section>
 
         {/* ══════════════════════════════════════════════
-            BANDEAU FINALE RADAR RINGS (unitedcarriers.com)
+            BANDEAU FINALE RADAR RINGS (optimisé mobile)
            ══════════════════════════════════════════════ */}
-        <section className="radar-rings relative overflow-hidden bg-ink py-20 text-center text-white sm:py-28">
-          <div className="relative z-10 mx-auto max-w-2xl px-5 sm:px-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-teal-soft">
+        <section className="radar-rings relative overflow-hidden bg-ink px-5 py-16 text-center text-white sm:px-8 sm:py-28">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-60"
+            style={{
+              background:
+                "radial-gradient(60% 100% at 50% 0%, rgba(77,182,190,0.32) 0%, transparent 72%)",
+            }}
+          />
+
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-teal-soft backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-soft pulse-teal" />
               {CLINIC.city}
-            </p>
-            <h2 className="mt-4 text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.04] tracking-[-0.035em]">
+            </span>
+
+            <h2 className="mt-5 text-balance text-[clamp(2rem,8.5vw,3.8rem)] font-bold leading-[1.06] tracking-[-0.035em]">
               Prêt à retrouver un sourire{" "}
               <span className="font-serif-editorial text-[1.15em] font-normal text-teal-soft">
                 serein ?
               </span>
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-relaxed text-white/75">
-              {CLINIC.address} · Parking privé gratuit devant la clinique.
+
+            <p className="mx-auto mt-4 max-w-md text-balance text-[14.5px] leading-relaxed text-white/75 sm:text-[15.5px]">
+              {CLINIC.address}
+              <br className="sm:hidden" />
+              <span className="hidden sm:inline"> · </span>
+              Parking privé gratuit devant la clinique.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+
+            {/* Boutons pleine largeur propres sur mobile, en ligne sur desktop */}
+            <div className="mx-auto mt-8 flex max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3.5">
               <Link
                 href="/rendez-vous"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-teal px-7 text-sm font-semibold text-white transition-colors hover:bg-teal-soft hover:text-ink"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-teal px-7 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(77,182,190,0.5)] transition-colors hover:bg-teal-soft hover:text-ink sm:w-auto"
               >
                 <Calendar className="h-4 w-4" />
                 Prendre rendez-vous
@@ -815,7 +832,7 @@ export function ClinicPage() {
                 href="https://maps.google.com/?q=Haie+Vive+Cotonou"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/25 px-6 text-sm font-medium text-white hover:bg-white/10"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-[14.5px] font-medium text-white backdrop-blur-sm hover:bg-white/15 sm:w-auto"
               >
                 <Navigation className="h-4 w-4" />
                 Itinéraire
