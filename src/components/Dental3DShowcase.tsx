@@ -240,10 +240,14 @@ export function Dental3DShowcase() {
 
     const targetColor = new THREE.Color(activeColorRef.current);
     let frameId = 0;
+    let isVisible = false;
     const clock = new THREE.Clock();
 
     const animate = () => {
-      frameId = requestAnimationFrame(animate);
+      if (!isVisible) {
+        frameId = 0;
+        return;
+      }
       const t = clock.getElapsedTime();
 
       if (!reducedMotion) {
@@ -264,10 +268,28 @@ export function Dental3DShowcase() {
       accentLight.color.lerp(targetColor, 0.05);
 
       renderer.render(scene, camera);
+      if (!reducedMotion) {
+        frameId = requestAnimationFrame(animate);
+      }
     };
-    animate();
+
+    // Pause WebGL dès que la section quitte l'écran (fluidité mobile ++)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible && frameId === 0) {
+          renderer.render(scene, camera);
+          if (!reducedMotion) {
+            frameId = requestAnimationFrame(animate);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frameId);
       container.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);

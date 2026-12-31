@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Arrière-plan vivant haute précision :
- * - Aurores sarcelle / bleu glacial douces (CSS GPU)
- * - Réseau de particules flottantes & lignes de connexion (Canvas 2D)
- *   réactif au curseur sur desktop
- * - Respecte strictement `prefers-reduced-motion`
+ * Arrière-plan vivant optimisé 60fps :
+ * - Aurores bleu cobalt / platine douces (GPU transform uniquement)
+ * - Réseau de particules interactif sur desktop (désactivé sur mobile < 768px
+ *   pour garantir une fluidité maximale sur smartphone)
+ * - Se met en pause automatiquement quand l'onglet est masqué
  */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -15,26 +15,30 @@ export function AmbientBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isMobile = window.innerWidth < 768;
+
+    // Évite le coût O(N²) du canvas sur mobile pour des transitions ultra-fluides
+    if (reducedMotion || isMobile) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
-
-    const count = width < 768 ? 28 : 54;
-    const maxDist = width < 768 ? 115 : 155;
+    const count = 34;
+    const maxDist = 145;
 
     const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
-      r: 1.8 + Math.random() * 2.4,
-      alpha: 0.25 + Math.random() * 0.35,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1.6 + Math.random() * 2.0,
+      alpha: 0.22 + Math.random() * 0.3,
     }));
 
     const pointer = { x: -9999, y: -9999 };
@@ -51,19 +55,24 @@ export function AmbientBackground() {
       height = canvas.height = window.innerHeight;
     };
 
+    let paused = document.hidden;
+    const onVisibility = () => {
+      paused = document.hidden;
+    };
+
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVisibility);
 
     let frameId = 0;
 
     const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+      if (!paused) {
+        ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-
-        if (!reducedMotion) {
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
           a.x += a.vx;
           a.y += a.vy;
 
@@ -72,44 +81,37 @@ export function AmbientBackground() {
           if (a.y < -10) a.y = height + 10;
           if (a.y > height + 10) a.y = -10;
 
-          // Légère répulsion au curseur pour rendre le fond vivant
           const pdx = a.x - pointer.x;
           const pdy = a.y - pointer.y;
           const pdist = Math.hypot(pdx, pdy);
-          if (pdist > 0 && pdist < 140) {
-            const push = (140 - pdist) / 140;
-            a.x += (pdx / pdist) * push * 1.4;
-            a.y += (pdy / pdist) * push * 1.4;
+          if (pdist > 0 && pdist < 130) {
+            const push = (130 - pdist) / 130;
+            a.x += (pdx / pdist) * push * 1.2;
+            a.y += (pdy / pdist) * push * 1.2;
           }
-        }
 
-        // Liens délicats entre particules voisines
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxDist) {
-            const opacity = (1 - dist / maxDist) * 0.22;
-            ctx.strokeStyle = `rgba(21, 96, 212, ${opacity.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < maxDist) {
+              const opacity = (1 - dist / maxDist) * 0.18;
+              ctx.strokeStyle = `rgba(21, 96, 212, ${opacity.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
           }
-        }
 
-        // Nœud lumineux bleu cobalt doux
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(21, 96, 212, ${a.alpha.toFixed(3)})`;
-        ctx.fill();
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(21, 96, 212, ${a.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
       }
 
-      if (!reducedMotion) {
-        frameId = requestAnimationFrame(draw);
-      }
+      frameId = requestAnimationFrame(draw);
     };
 
     draw();
@@ -119,6 +121,7 @@ export function AmbientBackground() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
@@ -127,21 +130,14 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Dégradé linéaire glacial animé */}
       <div className="ambient-gradient absolute inset-0" />
-
-      {/* Aurores douces sarcelle / bleu glacial flottantes */}
-      <div className="ambient-orb ambient-orb-1" />
-      <div className="ambient-orb ambient-orb-2" />
-      <div className="ambient-orb ambient-orb-3" />
-
-      {/* Réseau interactif de particules */}
+      <div className="ambient-orb ambient-orb-1 hidden sm:block" />
+      <div className="ambient-orb ambient-orb-2 hidden sm:block" />
+      <div className="ambient-orb ambient-orb-3 hidden md:block" />
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full opacity-90"
+        className="absolute inset-0 hidden h-full w-full opacity-90 md:block"
       />
-
-      {/* Voile de grain très subtil */}
       <div className="ambient-grain absolute inset-0" />
     </div>
   );

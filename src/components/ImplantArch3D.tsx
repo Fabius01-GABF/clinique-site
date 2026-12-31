@@ -36,7 +36,7 @@ export function ImplantArch3D() {
       powerPreference: "high-performance",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
@@ -271,8 +271,14 @@ export function ImplantArch3D() {
 
     const clock = new THREE.Clock();
     let frameId = 0;
+    let isVisible = false;
 
     const animate = () => {
+      if (!isVisible) {
+        frameId = 0;
+        return;
+      }
+
       const t = clock.getElapsedTime();
 
       if (!reducedMotion && !dragging) {
@@ -282,7 +288,6 @@ export function ImplantArch3D() {
       root.rotation.y += (manualRotY - root.rotation.y) * 0.12;
       root.rotation.x += (targetTiltX - root.rotation.x) * 0.08;
 
-      // Léger lévitation verticale de la couronne céramique
       if (!reducedMotion) {
         crownGroup.position.y = 1.1 + Math.sin(t * 1.8) * 0.1;
         abutmentRing.scale.setScalar(1 + Math.sin(t * 2.4) * 0.04);
@@ -294,9 +299,24 @@ export function ImplantArch3D() {
       }
     };
 
-    animate();
+    // Ne rend la 3D que lorsqu'elle est visible à l'écran (fluidité mobile ++)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible && frameId === 0) {
+          renderer.render(scene, camera);
+          if (!reducedMotion) {
+            frameId = requestAnimationFrame(animate);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frameId);
       container.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);

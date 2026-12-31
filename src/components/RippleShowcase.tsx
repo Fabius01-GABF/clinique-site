@@ -122,10 +122,7 @@ export function RippleShowcase() {
                       delay: ring.delay,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="absolute aspect-square w-[68%] rounded-full border border-white/60 shadow-[inset_0_0_40px_rgba(106,163,255,0.38),0_0_36px_rgba(21,96,212,0.3)] sm:w-[46%]"
-                    style={{
-                      backdropFilter: idx % 2 === 0 ? "blur(3px) contrast(1.06)" : "brightness(1.08)",
-                    }}
+                    className="absolute aspect-square w-[68%] rounded-full border border-white/60 shadow-[inset_0_0_32px_rgba(106,163,255,0.34),0_0_28px_rgba(21,96,212,0.24)] will-change-transform sm:w-[46%]"
                   />
                 ))}
               </motion.div>
