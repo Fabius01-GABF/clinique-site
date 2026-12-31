@@ -97,7 +97,7 @@ export function RippleShowcase() {
             </AnimatePresence>
 
             {/* Anneaux optiques concentriques superposés (effet Ripple) */}
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence>
               <motion.div
                 key={`ripple-${pulseKey}`}
                 aria-hidden="true"
