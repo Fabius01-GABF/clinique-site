@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { FloatingMorphDock } from "@/components/FloatingMorphDock";
 import { RipplePreloader } from "@/components/RipplePreloader";
@@ -44,6 +46,8 @@ export default function RootLayout({
           {children}
           <FloatingMorphDock />
         </MotionConfig>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
